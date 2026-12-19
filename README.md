@@ -17,7 +17,7 @@ The pointer stays put while you use an edge or a corner, and the rest of the tra
 brew install --cask raddatzk/tap/tapboard
 ```
 
-Or download the zip from the [latest release](https://github.com/raddatzk/tapboard/releases/latest) and move `tapboard.app` to Applications. It is signed with Developer ID and notarized.
+Or download `tapboard-….dmg` from the [latest release](https://github.com/raddatzk/tapboard/releases/latest), open it and drag tapboard to Applications. It is signed with Developer ID and notarized.
 
 Requires macOS 26 or later on Apple silicon.
 

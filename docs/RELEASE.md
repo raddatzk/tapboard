@@ -1,14 +1,15 @@
 # Releasing tapboard
 
 A release builds `tapboard.app` as a signed, notarized, stapled arm64 bundle, publishes it as a
-GitHub release asset (`tapboard-VERSION.zip`) together with Sparkle's update feed (`appcast.xml`),
+GitHub release with a disk image (`tapboard-VERSION.dmg`, for downloading by hand), a zip
+(`tapboard-VERSION.zip`, for Sparkle and Homebrew) and Sparkle's update feed (`appcast.xml`),
 and updates the Homebrew cask in [raddatzk/homebrew-tap](https://github.com/raddatzk/homebrew-tap):
 
 ```bash
 brew install --cask raddatzk/tap/tapboard
 ```
 
-People without Homebrew download the zip from the release. Either way the app updates itself with
+People without Homebrew download the disk image from the release and drag the app to Applications. Either way the app updates itself with
 **Sparkle 2** (CONCEPT.md "Distribution"): it reads
 `https://github.com/raddatzk/tapboard/releases/latest/download/appcast.xml` once a day (switchable
 in Settings → General → Updates) and on "Check for Updates…" in the menu, and installs only updates
@@ -28,7 +29,8 @@ validation only loads frameworks of the same team) and the release writes the ap
 | --- | --- |
 | [`scripts/build-app.sh`](../scripts/build-app.sh) | xcodegen generate → `xcodebuild` Release (arm64, packages in `build/SourcePackages`) → assemble `build/tapboard.app` → stamp version (`CFBundleShortVersionString` from the tag, `CFBundleVersion` the commit count, which Sparkle compares) → sign. `IDENTITY` picks the identity: `Developer ID Application` (default, secure timestamp), `Apple Development`, or `-` (ad-hoc smoke test). |
 | [`scripts/sign-app.sh`](../scripts/sign-app.sh) | Inside-out signing with the hardened runtime: Sparkle's XPC services, `Autoupdate`, `Updater.app`, the framework, then the app. Also used by `make build`. |
-| [`scripts/release-app.sh`](../scripts/release-app.sh) | For a tag: build with Developer ID, notarize (`notarytool --wait`), staple, check with Gatekeeper (`spctl`), zip to `build/tapboard-VERSION.zip`, write `build/appcast.xml` with Sparkle's `generate_appcast` (signed with the EdDSA key), render the cask and commit it to the tap checkout. `--dry-run` skips the tag checks. Refuses to build without a Sparkle public key. |
+| [`scripts/make-dmg.sh`](../scripts/make-dmg.sh) | The app next to a link to Applications in a compressed disk image (`hdiutil`, no Finder scripting, so it runs on CI), signed with the given identity. Used by `release-app.sh`. |
+| [`scripts/release-app.sh`](../scripts/release-app.sh) | For a tag: build with Developer ID, notarize (`notarytool --wait`), staple, check with Gatekeeper (`spctl`), zip to `build/tapboard-VERSION.zip`, package the stapled app as `build/tapboard-VERSION.dmg` (`scripts/make-dmg.sh`; the image is signed, notarized and stapled too), write `build/appcast.xml` with Sparkle's `generate_appcast` (signed with the EdDSA key), render the cask and commit it to the tap checkout. `--dry-run` skips the tag checks. Refuses to build without a Sparkle public key. |
 | [`scripts/ci-signing.sh`](../scripts/ci-signing.sh) | CI only: the Developer ID identity in a temporary keychain, the notary API key and the Sparkle private key as files (`setup`), removed again (`cleanup`). |
 
 Local ad-hoc smoke test (no Apple account, no network):
@@ -88,8 +90,8 @@ Then, on a clean checkout at the tag, with the tap cloned alongside:
 
 ```bash
 git checkout v0.1.0
-scripts/release-app.sh v0.1.0 ../homebrew-tap   # build, notarize, staple, zip, appcast, cask
-# the script prints the publish commands (gh release create … zip appcast.xml, git -C ../homebrew-tap push)
+scripts/release-app.sh v0.1.0 ../homebrew-tap   # build, notarize, staple, zip, disk image, appcast, cask
+# the script prints the publish commands (gh release create … dmg zip appcast.xml, git -C ../homebrew-tap push)
 ```
 
 `NOTARY_PROFILE=name` selects another keychain profile; `NOTARY_KEY` / `NOTARY_KEY_ID` / `NOTARY_ISSUER` use an API key file directly. The Sparkle key comes
@@ -135,12 +137,12 @@ there is no `macos-27` label, and `macos-26` lacks the SDK. The app itself runs 
 1. `main` is green; the tag gives the version, the commit count the build number.
 2. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
 3. The `Release` workflow: tests, Developer ID build, notarization, staple, Gatekeeper check, appcast,
-   a GitHub release with `tapboard-0.1.0.zip` and `appcast.xml`, and the cask pushed to the tap.
+   a GitHub release with `tapboard-0.1.0.dmg`, `tapboard-0.1.0.zip` and `appcast.xml`, and the cask pushed to the tap.
 4. Verify: `brew update && brew install --cask raddatzk/tap/tapboard`, and in an older copy
    "Check for Updates…".
 
 ### Dry run
 
 Run the workflow by hand (Actions → Release → *Run workflow*): tests, build, real signing,
-notarization and appcast, **without** publishing. The zip and the feed stay as a workflow artifact
+notarization and appcast, **without** publishing. The disk image, the zip and the feed stay as a workflow artifact
 (`tapboard-app`, 7 days).

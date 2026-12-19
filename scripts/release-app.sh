@@ -17,8 +17,9 @@
 # SPARKLE_KEY_FILE (CI) — and its public half in project.yml (SPARKLE_PUBLIC_KEY). CI uses the API
 # key and scripts/ci-signing.sh. This script never handles passwords.
 #
-# Result: build/tapboard-VERSION.zip (signed, notarized, stapled) and build/appcast.xml (the update
-# feed, signed with the EdDSA key). Nothing is uploaded, pushed or published; the commands for that
+# Result: build/tapboard-VERSION.zip (signed, notarized, stapled; for Sparkle and Homebrew),
+# build/tapboard-VERSION.dmg (the same app with a link to Applications, signed, notarized, stapled;
+# for downloading by hand) and build/appcast.xml (the update feed, signed with the EdDSA key). Nothing is uploaded, pushed or published; the commands for that
 # are printed at the end.
 set -euo pipefail
 
@@ -77,16 +78,24 @@ SPARKLE_BIN="$REPO_DIR/build/SourcePackages/artifacts/sparkle/Sparkle/bin"
 key=$(/usr/libexec/PlistBuddy -c "Print :SUPublicEDKey" "$APP/Contents/Info.plist" 2>/dev/null || true)
 [[ -n "$key" ]] || die "no SUPublicEDKey: set SPARKLE_PUBLIC_KEY in project.yml (docs/RELEASE.md, 'Sparkle key')"
 
+DMG="$REPO_DIR/build/tapboard-$VERSION.dmg"
+
+# Submit a file to the notary service and wait; stop with its log unless it is accepted.
+notarize() {
+  local result nstatus id
+  result=$(xcrun notarytool submit "$1" "${NOTARY_AUTH[@]}" --wait --output-format json)
+  nstatus=$(print -r -- "$result" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("status",""))')
+  id=$(print -r -- "$result" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+  if [[ "$nstatus" != "Accepted" ]]; then
+    xcrun notarytool log "$id" "${NOTARY_AUTH[@]}" >&2 || true
+    die "notarization of ${1:t}: $nstatus (id $id)"
+  fi
+}
+
 say "notarize with the $NOTARY_DESC (this takes a minute or two)"
 /bin/rm -f "${ZIP:?}"
 ditto -c -k --keepParent "$APP" "$ZIP"
-result=$(xcrun notarytool submit "$ZIP" "${NOTARY_AUTH[@]}" --wait --output-format json)
-nstatus=$(print -r -- "$result" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("status",""))')
-id=$(print -r -- "$result" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
-if [[ "$nstatus" != "Accepted" ]]; then
-  xcrun notarytool log "$id" "${NOTARY_AUTH[@]}" >&2 || true
-  die "notarization $nstatus (id $id)"
-fi
+notarize "$ZIP"
 
 say "staple and package"
 xcrun stapler staple -q "$APP"
@@ -95,6 +104,14 @@ ditto -c -k --keepParent "$APP" "$ZIP"
 spctl -a -t exec "$APP" || die "Gatekeeper does not accept the stapled app"
 sha=$(shasum -a 256 "$ZIP" | cut -d' ' -f1)
 say "$ZIP ($sha)"
+
+# The disk image holds the stapled app, so it works offline even before the image's own ticket.
+say "disk image"
+"$REPO_DIR/scripts/make-dmg.sh" "$APP" "$DMG" "Developer ID Application"
+notarize "$DMG"
+xcrun stapler staple -q "$DMG"
+spctl -a -t open --context context:primary-signature "$DMG" || die "Gatekeeper does not accept the disk image"
+say "$DMG"
 
 # The update feed: one item for this release, its enclosure the zip on the GitHub release, signed
 # with the EdDSA key. The app reads it from releases/latest/download/appcast.xml (SUFeedURL).
@@ -137,7 +154,7 @@ fi
 if (( ! DRY )) && [[ -z "${CI:-}" ]]; then
   cat >&2 <<EOF2
 release-app: publish (in this order: the cask and the appcast point at the uploaded zip):
-  gh release create $TAG "$ZIP" "$REPO_DIR/build/appcast.xml" --title "tapboard $VERSION" --notes-from-tag   # in $REPO_DIR
+  gh release create $TAG "$DMG" "$ZIP" "$REPO_DIR/build/appcast.xml" --title "tapboard $VERSION" --notes-from-tag   # in $REPO_DIR
   ${TAP_DIR:+git -C $TAP_DIR push}
 EOF2
 fi
