@@ -2,6 +2,9 @@
 # with xcodebuild.
 
 PACKAGE := Packages/Tapboard
+# Package.resolved also pins Sparkle, which only the app target (xcodebuild) uses; plain `swift test`
+# would drop that pin and leave the tree dirty (a CI release then refuses or gets "-dirty").
+SWIFTPM_FLAGS := --only-use-versions-from-resolved-file
 SCHEME := tapboard
 CONFIG := Debug
 
@@ -34,19 +37,19 @@ sign:
 	scripts/sign-app.sh "$$app" "$(IDENTITY)"; \
 	echo "signed $$app with \"$(IDENTITY)\""
 
-# Check every preset in presets/ and write presets/index.json, the catalog the app downloads.
 # Bring App/Localizable.xcstrings in step with the code after a build: new texts are added, gone
-# ones marked stale, and every text without a translation is listed (scripts/strings.py).
+# ones dropped, and every text without a translation is listed (scripts/strings.py).
 strings: build
 	python3 scripts/strings.py update
 	python3 scripts/strings.py check
 
+# Check every preset in presets/ and write presets/index.json, the catalog the app downloads.
 presets:
-	swift run --package-path $(PACKAGE) tapboard-presets write $(CURDIR)/presets
+	swift run $(SWIFTPM_FLAGS) --package-path $(PACKAGE) tapboard-presets write $(CURDIR)/presets
 
 # Package tests (TapboardCore against the recorded spike traces), no app target needed.
 test:
-	swift test --package-path $(PACKAGE)
+	swift test $(SWIFTPM_FLAGS) --package-path $(PACKAGE)
 
 # Build and launch the menu bar app. Quit a running instance first: `open` would only re-activate it.
 run: build
