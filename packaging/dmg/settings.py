@@ -12,7 +12,7 @@ name = os.path.basename(app)
 
 files = [app]
 symlinks = {"Applications": "/Applications"}
-hide_extensions = [name]
+# No hide_extensions: it sets Finder info on the bundle, and codesign --strict then rejects the app.
 
 format = "ULFO"
 filesystem = "HFS+"

@@ -38,6 +38,15 @@ swift "$REPO_DIR/packaging/dmg/background.swift" "$name" "$ACCENT" "$tmp" || die
 "$venv/bin/dmgbuild" -s "$REPO_DIR/packaging/dmg/settings.py" \
   -D app="${APP:A}" -D background="$tmp/background.png" "$name" "$DMG" >&2
 
+# The app inside must still verify: anything that writes Finder info onto the bundle breaks its seal.
+mount="$tmp/mount"
+mkdir -p "$mount"
+hdiutil attach -quiet -nobrowse -readonly -mountpoint "$mount" "$DMG"
+verified=0
+codesign --verify --deep --strict "$mount/${APP:t}" && verified=1
+hdiutil detach -quiet "$mount"
+(( verified )) || die "the app inside the disk image does not verify"
+
 if [[ -n "$IDENTITY" ]]; then
   ts=(--timestamp)
   if [[ "$IDENTITY" == "-" ]]; then ts=(); fi
