@@ -47,7 +47,7 @@ Scaffold for v0.1 in place (18 Dec 2026). `TapboardCore` has the touch model, mi
 - Never log touch coordinates at info level or above; decisions at debug level only.
 - Every text a person reads is localizable: SwiftUI literals as they are, other strings through `String(localized:)` (format strings: `String(format: String(localized: "… %.0f ms"), x)`); user data (profile and preset names, app names) is not. After adding or changing texts run `make strings` and translate what it lists into `App/Localizable.xcstrings`. Key combos display through `KeyCombo.description`, which follows the keyboard layout (`KeyboardLayout` in `ActionRunner`).
 - Identifiers: bundle id `me.raddatz.tapboard`, team `MDQY93XVHF`, logger subsystem = bundle id.
-- Dependencies: Yams (profiles), and Sparkle 2 for self-updates once the release is built, as decided in CONCEPT.md. Nothing else.
+- Dependencies: Yams (profiles), and Sparkle 2 for self-updates, as decided in CONCEPT.md. Nothing else in the app. Build tools outside the app: XcodeGen, and dmgbuild for the disk image's layout (pip, into `build/dmgbuild`, pinned in `scripts/make-dmg.sh`).
 
 ## Commands
 
