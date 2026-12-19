@@ -79,7 +79,7 @@ struct MenuBarView: View {
 
     private var status: String {
         switch engine.status {
-        case .needsPermission: return String(localized: "Needs “Device Control and Data Access”")
+        case .needsPermission: return String(localized: "Needs “\(PermissionName.current)”")
         case let .failed(message): return String(localized: "Error: \(message)")
         case .stopped:
             if let until = engine.pausedUntil { return String(localized: "Paused until \(until.formatted(date: .omitted, time: .shortened))") }

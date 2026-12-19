@@ -104,7 +104,7 @@ struct OnboardingView: View {
                 .font(.title3).foregroundStyle(.secondary)
             GroupBox {
                 VStack(alignment: .leading, spacing: 10) {
-                    Label("One permission: Device Control and Data Access", systemImage: "lock.shield").font(.headline)
+                    Label("One permission: \(PermissionName.current)", systemImage: "lock.shield").font(.headline)
                     Text("It keeps the pointer still while you use an edge. Reading the trackpad needs no permission, and tapboard never records what you type.")
                         .foregroundStyle(.secondary)
                     if engine.status == .needsPermission {

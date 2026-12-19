@@ -13,7 +13,7 @@ struct TouchViewerView: View {
         VStack(alignment: .leading, spacing: 16) {
             if engine.trackpads.isEmpty {
                 Text(engine.status == .needsPermission
-                     ? "Waiting for the permission “Device Control and Data Access”."
+                     ? "Waiting for the permission “\(PermissionName.current)”."
                      : "No trackpad.")
                     .foregroundStyle(.secondary)
             }

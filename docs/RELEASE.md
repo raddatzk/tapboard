@@ -128,7 +128,7 @@ gh secret list --env release --repo raddatzk/tapboard
 ```
 
 The runner must have an Xcode with the macOS 27 SDK: GitHub's image `xcode-27` (macOS 27, arm64);
-there is no `macos-27` label, and `macos-26` lacks the SDK.
+there is no `macos-27` label, and `macos-26` lacks the SDK. The app itself runs on macOS 26 and later.
 
 ## Cutting a release
 

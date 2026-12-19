@@ -138,7 +138,7 @@ final class StatusItemController: NSObject, NSMenuDelegate, NSPopoverDelegate {
             } else {
                 String(localized: "tapboard is off")
             }
-        case .needsPermission: String(localized: "Needs “Device Control and Data Access”")
+        case .needsPermission: String(localized: "Needs “\(PermissionName.current)”")
         case .running: engine.trackpads.count == 1 ? String(localized: "tapboard is on · 1 trackpad")
             : String(localized: "tapboard is on · \(engine.trackpads.count) trackpads")
         case let .failed(message): String(localized: "Error: \(message)")

@@ -1,6 +1,6 @@
 # tapboard
 
-Menu bar app for macOS 27 that turns the trackpad into a control surface: edges become sliders with haptic detents, corners become buttons, a second Magic Trackpad becomes a control desk.
+Menu bar app for macOS 26 and later (built with Xcode 27) that turns the trackpad into a control surface: edges become sliders with haptic detents, corners become buttons, a second Magic Trackpad becomes a control desk.
 
 **Vision, features, architecture, roadmap and decisions are in [docs/CONCEPT.md](docs/CONCEPT.md). The UI refresh is planned in [docs/UX.md](docs/UX.md). Read it before every change; record deviations from the concept there.** The roadmap checklists in it are the task list. Measured facts about the trackpad, the pointer and haptics are in [spike/SPIKE.md](spike/SPIKE.md): verify against it rather than implementing from memory.
 
@@ -67,7 +67,7 @@ make build      # xcodegen + xcodebuild, then sign with the Developer ID identit
 make run        # build, quit a running instance, launch the menu bar app
 ```
 
-- The event tap needs "Device Control and Data Access" (System Settings → Privacy & Security; called Accessibility before macOS 27). Signing with the team identity keeps the grant across rebuilds; an ad-hoc build (`IDENTITY=-`) loses it on every build.
+- The event tap needs "Device Control and Data Access" (System Settings → Privacy & Security; called Accessibility before macOS 27, see `PermissionName`). Signing with the team identity keeps the grant across rebuilds; an ad-hoc build (`IDENTITY=-`) loses it on every build.
 - `ENABLE_DEBUG_DYLIB` is off: the re-signed app would otherwise fail to load the ad-hoc signed `tapboard.debug.dylib`.
 - xcodebuild prints DVTCoreDeviceCore/CoreSimulator plug-in errors on this machine; they are unrelated to the build.
 - Testing input behaviour needs a person at the trackpad: say what to do, then read the outcome (Touch Viewer, `log stream --predicate 'subsystem == "me.raddatz.tapboard"' --level debug`).

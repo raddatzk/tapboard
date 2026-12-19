@@ -4,7 +4,7 @@
 
 ## Vision & goal
 
-tapboard is a menu bar app for macOS 27 that turns the trackpad into a control surface. Edges become sliders, corners become buttons, and a second Magic Trackpad can become a whole control desk. Every step can be felt through the Force Touch actuator, so it behaves like hardware rather than like a gesture.
+tapboard is a menu bar app for macOS 26 and later that turns the trackpad into a control surface. Edges become sliders, corners become buttons, and a second Magic Trackpad can become a whole control desk. Every step can be felt through the Force Touch actuator, so it behaves like hardware rather than like a gesture.
 
 **Problem:** The trackpad is the largest input surface on a MacBook, and it does one thing: move the pointer. Volume, brightness, media, scrubbing a timeline or muting a meeting go through the function row, keyboard shortcuts, or a separate device (Stream Deck, Loupedeck, a MIDI controller). Apps like Brink prove that edge sliders work, but they stop at a fixed set of system controls, give no tactile feedback, and can't be extended.
 
@@ -220,7 +220,7 @@ A single app without a sandbox. All parts run in one process; the logic lives in
 
 | Component | Choice | Why |
 | --- | --- | --- |
-| Project | Xcode project via XcodeGen, Swift 6, target macOS 27, no sandbox, `LSUIElement` | Same setup as shareparty; Claude Code edits YAML, not `.pbxproj` |
+| Project | Xcode project via XcodeGen, Swift 6, target macOS 26, built with Xcode 27 (macOS 27 SDK), no sandbox, `LSUIElement` | Same setup as shareparty; Claude Code edits YAML, not `.pbxproj`. *19 Dec 2026:* lowered from macOS 27 to 26 like the sibling apps: it compiles unchanged against the 26 target. Measured only on 27: the private frameworks (multitouch, haptics, DDC, keyboard light, MediaRemote) are old and fail soft, but nobody has run tapboard on 26 yet; MediaRemote for play/pause in the TV app is the likeliest to differ. The permission is called "Accessibility" there (`PermissionName`). |
 | Touch input | `MultitouchSupport.framework` (private), loaded with `dlopen` | Only source of raw per-finger frames (position, size, pressure, state) for every trackpad, with device IDs |
 | Event suppression | `CGEventTap` (active, session level) plus `CGWarpMouseCursorPosition` | The tap drops the claimed touch's events; only warping back keeps the cursor still (spike) |
 | Haptics | Private actuator (`MTActuatorActuate`), `NSHapticFeedbackManager` as fallback | The actuator offers ids 1–6 with different strengths and works per device; the public API is weak, uniform, and needs a finger on the pad (spike) |

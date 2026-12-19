@@ -12,8 +12,9 @@ cask "tapboard" do
 
   # The app updates itself with Sparkle; `brew upgrade` leaves it alone unless --greedy.
   auto_updates true
-  # arm64 only, like the release build. The app itself requires macOS 27 (LSMinimumSystemVersion).
+  # arm64 only, like the release build. The app itself requires macOS 26 (LSMinimumSystemVersion).
   depends_on arch: :arm64
+  depends_on macos: ">= :tahoe"
 
   app "tapboard.app"
 

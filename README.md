@@ -16,7 +16,7 @@ Everything is set up in the app window (menu bar icon → Open tapboard…): a d
 
 ## Build
 
-Requires macOS 27, Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Runs on macOS 26 and later. Building needs Xcode 27 (the macOS 27 SDK) and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
 make test
@@ -26,7 +26,7 @@ make test
 make run
 ```
 
-On first launch, tapboard asks for **Device Control and Data Access** (System Settings → Privacy & Security). It needs it to keep the pointer still while you use an edge. Reading the trackpad itself needs no permission.
+On first launch, tapboard asks for **Device Control and Data Access** (System Settings → Privacy & Security; **Accessibility** on macOS 26). It needs it to keep the pointer still while you use an edge. Reading the trackpad itself needs no permission.
 
 ## License
 

@@ -1291,6 +1291,17 @@
         }
       }
     },
+    "Device Control and Data Access" : {
+      "comment" : "The permission's name in System Settings → Privacy & Security on macOS 27",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerätesteuerung und Datenzugriff"
+          }
+        }
+      }
+    },
     "Diagnostics" : {
       "localizations" : {
         "de" : {
@@ -2691,12 +2702,12 @@
         }
       }
     },
-    "Needs “Device Control and Data Access”" : {
+    "Needs “%@”" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benötigt „Device Control and Data Access“"
+            "value" : "Benötigt „%@“"
           }
         }
       }
@@ -3101,12 +3112,12 @@
         }
       }
     },
-    "One permission: Device Control and Data Access" : {
+    "One permission: %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Berechtigung: Device Control and Data Access"
+            "value" : "Eine Berechtigung: %@"
           }
         }
       }
@@ -5321,12 +5332,12 @@
         }
       }
     },
-    "Waiting for the permission “Device Control and Data Access”." : {
+    "Waiting for the permission “%@”." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Warte auf die Berechtigung „Device Control and Data Access“."
+            "value" : "Warte auf die Berechtigung „%@“."
           }
         }
       }

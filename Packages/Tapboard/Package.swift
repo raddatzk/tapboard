@@ -5,7 +5,7 @@ import PackageDescription
 // (docs/CONCEPT.md, "Modules"). The app target in ../.. links these products.
 let package = Package(
     name: "Tapboard",
-    platforms: [.macOS("27.0")],
+    platforms: [.macOS("26.0")],
     products: [
         .library(name: "TapboardCore", targets: ["TapboardCore"]),
         .library(name: "MultitouchBridge", targets: ["MultitouchBridge"]),
