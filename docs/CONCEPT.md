@@ -143,7 +143,7 @@ tapboard lives only in the menu bar. The trackpad itself is the main interface; 
 
 ### Menu bar icon
 
-- A trackpad-like symbol; greyed out while paused, a dot while a permission is missing.
+- A trackpad-like symbol; greyed out while paused, a dot while a permission is missing. *As built:* the app icon in one colour, drawn in `MenuBarIcon` (the pad with the slider and the tap; until 1.0.1 a pointing finger). Filled while on, outlined while off or paused, slashed (without the tap) while an excluded app is in front. The popover's header shows the same glyph.
 - Menu: on/off, current profile (and which app picked it), "Pause for 1 hour", Settings…, version, Quit. *Added:* "Show Layout", which shows the shared trackpad's edges and corners in the overlay for four seconds.
 
 ### HUD

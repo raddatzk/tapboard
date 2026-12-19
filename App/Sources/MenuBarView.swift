@@ -13,8 +13,8 @@ struct MenuBarView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
-                Image(systemName: "hand.point.up.left.fill")
-                    .font(.title2)
+                MenuBarIconShape(icon: .on)
+                    .frame(width: 26, height: 26)
                     .foregroundStyle(engine.isRunning ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                 VStack(alignment: .leading, spacing: 1) {
                     Text("tapboard").font(.headline)

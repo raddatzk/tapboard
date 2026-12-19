@@ -35,6 +35,7 @@ enum RenderSelfTest {
              HUDController.size(for: HUDContent(symbol: "", kind: .list(Array(repeating: "", count: 8), selected: 0, none: ""), placement: .edge(.right)))),
         ]
         renderWindows(engine: engine, mixer: mixer, to: folder)
+        renderMenuBarIcons(to: folder)
         for (name, view, size) in views {
             let renderer = ImageRenderer(content: view.frame(width: size.width, height: size.height).environment(\.colorScheme, .dark))
             renderer.scale = 2
@@ -44,6 +45,31 @@ enum RenderSelfTest {
             try? rep.representation(using: .png, properties: [:])?.write(to: file)
             print("render: \(file.path)")
         }
+    }
+
+    /// The menu bar icon's states, the real template images: at menu bar size on a light and a dark
+    /// bar, and enlarged to check the shapes.
+    private static func renderMenuBarIcons(to folder: URL) {
+        let icons = MenuBarIcon.allCases.map { $0.image() } + [MenuBarIcon.off.image(withDot: true)]
+        func row(_ size: CGFloat, _ color: Color, on bar: Color) -> some View {
+            HStack(spacing: size) {
+                ForEach(icons.indices, id: \.self) { index in
+                    Image(nsImage: icons[index]).resizable().frame(width: size, height: size).foregroundStyle(color)
+                }
+            }
+            .frame(maxWidth: .infinity).padding(.vertical, size / 4).background(bar)
+        }
+        let view = VStack(spacing: 0) {
+            row(18, .black, on: Color(white: 0.92))
+            row(18, .white, on: Color(white: 0.15))
+            row(80, .black, on: Color(white: 0.92))
+        }
+        let renderer = ImageRenderer(content: view.frame(width: 640))
+        renderer.scale = 2
+        guard let image = renderer.cgImage else { print("render: menubar-icon failed"); return }
+        let file = folder.appending(path: "menubar-icon.png")
+        try? NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])?.write(to: file)
+        print("render: \(file.path)")
     }
 
     /// Views with AppKit controls (forms, pickers, text fields) don't draw in `ImageRenderer`; these

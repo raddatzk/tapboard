@@ -15,7 +15,7 @@ final class StatusItemController: NSObject, NSMenuDelegate, NSPopoverDelegate {
     init(engine: EdgeEngine) {
         self.engine = engine
         super.init()
-        item.button?.image = NSImage(systemSymbolName: "hand.point.up.left", accessibilityDescription: "tapboard")
+        item.button?.image = MenuBarIcon.off.image()
         menu.delegate = self
         // A left click opens the popover, a right click the plain menu.
         item.button?.target = self
@@ -65,28 +65,11 @@ final class StatusItemController: NSObject, NSMenuDelegate, NSPopoverDelegate {
     private func observe() {
         withObservationTracking {
             item.button?.appearsDisabled = !engine.isRunning
-            let symbol = engine.isRunning ? (engine.isExcludedApp ? "hand.raised.slash" : "hand.point.up.left.fill") : "hand.point.up.left"
-            item.button?.image = Self.icon(symbol, withDot: engine.status == .needsPermission)
+            let icon: MenuBarIcon = engine.isRunning ? (engine.isExcludedApp ? .excluded : .on) : .off
+            item.button?.image = icon.image(withDot: engine.status == .needsPermission)
         } onChange: { [weak self] in
             Task { @MainActor in self?.observe() }
         }
-    }
-
-    private static func icon(_ name: String, withDot dot: Bool) -> NSImage? {
-        guard let symbol = NSImage(systemSymbolName: name, accessibilityDescription: "tapboard") else { return nil }
-        symbol.isTemplate = true
-        guard dot else { return symbol }
-        let size = NSSize(width: max(symbol.size.width, 16) + 4, height: max(symbol.size.height, 16))
-        let image = NSImage(size: size, flipped: false) { rect in
-            symbol.draw(in: NSRect(x: 0, y: (rect.height - symbol.size.height) / 2,
-                                   width: symbol.size.width, height: symbol.size.height))
-            NSColor.black.setFill()
-            NSBezierPath(ovalIn: NSRect(x: rect.width - 6, y: rect.height - 6, width: 6, height: 6)).fill()
-            return true
-        }
-        image.isTemplate = true
-        image.accessibilityDescription = String(localized: "tapboard needs a permission")
-        return image
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
