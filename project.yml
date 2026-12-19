@@ -50,6 +50,8 @@ targets:
       - path: App/Sources
       # The app's texts, English and their translations (`make strings`).
       - path: App/Localizable.xcstrings
+      # The app icon, an Icon Composer file (Liquid Glass layers as SVG).
+      - path: App/Resources/tapboard.icon
       # The preset catalog as it was at build time, for when GitHub can't be reached.
       - path: presets
         type: folder
@@ -79,6 +81,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: me.raddatz.tapboard
         PRODUCT_NAME: tapboard
+        # The icon is `tapboard.icon`; with the default "AppIcon" the compiler builds it but
+        # Info.plist never names it, and Finder shows a blank icon (same as shareparty).
+        ASSETCATALOG_COMPILER_APPICON_NAME: tapboard
     info:
       path: App/Info.plist
       properties:

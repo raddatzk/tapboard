@@ -1,0 +1,34 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.36863,0.36078,0.90196,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        { "image-name": "04_tap.svg", "name": "04_tap" },
+        { "image-name": "03_slider.svg", "name": "03_slider" }
+      ],
+      "lighting": "combined",
+      "shadow": { "kind": "neutral", "opacity": 0.35 },
+      "specular": true,
+      "translucency": { "enabled": false, "value": 0.5 }
+    },
+    {
+      "layers": [
+        { "image-name": "02_pad.svg", "name": "02_pad" }
+      ],
+      "lighting": "combined",
+      "shadow": { "kind": "neutral", "opacity": 0.5 },
+      "specular": true,
+      "translucency": { "enabled": true, "value": 0.15 }
+    },
+    {
+      "layers": [
+        { "glass": false, "image-name": "01_background.svg", "name": "01_background" }
+      ],
+      "shadow": { "kind": "neutral", "opacity": 0.5 },
+      "translucency": { "enabled": false, "value": 0.5 }
+    }
+  ],
+  "supported-platforms": { "squares": "shared" }
+}

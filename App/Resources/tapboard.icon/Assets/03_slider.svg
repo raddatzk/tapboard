@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="100 100 824 824">
+<defs><linearGradient id="fill" x1="0" y1="690" x2="0" y2="470" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4B43E0"/><stop offset="1" stop-color="#8B7BFF"/></linearGradient></defs>
+<!-- Detents along the right edge -->
+<g stroke="#C9C4FF" stroke-width="8" stroke-linecap="round">
+<line x1="706" y1="362" x2="726" y2="362"/>
+<line x1="706" y1="408" x2="726" y2="408"/>
+<line x1="706" y1="454" x2="726" y2="454"/>
+<line x1="706" y1="500" x2="726" y2="500"/>
+<line x1="706" y1="546" x2="726" y2="546"/>
+<line x1="706" y1="592" x2="726" y2="592"/>
+<line x1="706" y1="638" x2="726" y2="638"/>
+<line x1="706" y1="684" x2="726" y2="684"/>
+</g>
+<!-- The slider: track, level, finger -->
+<rect x="748" y="346" width="26" height="352" rx="13" fill="#E4E1FF"/>
+<rect x="748" y="470" width="26" height="228" rx="13" fill="url(#fill)"/>
+<circle cx="761" cy="470" r="30" fill="#5E54F0"/>
+</svg>

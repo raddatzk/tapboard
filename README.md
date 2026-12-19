@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" width="128" alt="tapboard icon"></p>
+
 # tapboard
 
 Turns your Mac's trackpad into a control surface. Slide along an edge to change the volume and feel every step through the Force Touch trackpad, tap a corner to play or pause, or use a second Magic Trackpad as a control desk.
