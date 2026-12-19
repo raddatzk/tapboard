@@ -1,0 +1,12 @@
+# Final Cut Pro: playback, ranges and cuts, offered first in the action library.
+apps: [com.apple.FinalCut]
+shortcuts:
+  - { name: { en: "Play backwards (J)", de: "Rückwärts abspielen (J)" }, key: j }
+  - { name: { en: "Stop (K)", de: "Stopp (K)" }, key: k }
+  - { name: { en: "Play forwards (L)", de: "Vorwärts abspielen (L)" }, key: l }
+  - { name: { en: "Range start", de: "Bereichsanfang" }, key: i }
+  - { name: { en: "Range end", de: "Bereichsende" }, key: o }
+  - { name: { en: "Blade", de: "Schneiden" }, key: "cmd+b" }
+  - { name: { en: "Add marker", de: "Marker hinzufügen" }, key: m }
+  - { name: { en: "Previous edit", de: "Vorheriger Schnitt" }, key: up }
+  - { name: { en: "Next edit", de: "Nächster Schnitt" }, key: down }

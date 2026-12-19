@@ -1,0 +1,226 @@
+{
+  "appShortcuts" : [
+    {
+      "path" : "_app-shortcuts/browsers.yaml",
+      "sha256" : "30d5288e3019d9cd6bcd16d40fb8f184d710445b92f24f6ec97d1969262bc5b3"
+    },
+    {
+      "path" : "_app-shortcuts/davinci-resolve.yaml",
+      "sha256" : "76ad046f39964c6c10907b66f6ece939df57eabaf4de18589f7b436f737058f9"
+    },
+    {
+      "path" : "_app-shortcuts/final-cut-pro.yaml",
+      "sha256" : "e5096b092ee863bed30f5beef9bfc6b1010e1771a746b6e5940571dca508422c"
+    },
+    {
+      "path" : "_app-shortcuts/keynote-and-powerpoint.yaml",
+      "sha256" : "385f2f25c6489ed7358a9072499e1ec755696dd1ee69575fb39187b5342f42ab"
+    },
+    {
+      "path" : "_app-shortcuts/microsoft-teams.yaml",
+      "sha256" : "9f1025d50bcd44d40eab7c472300ddaa2b1576fdcee131312857c457542c382b"
+    },
+    {
+      "path" : "_app-shortcuts/zoom.yaml",
+      "sha256" : "e0a0f1ee5bc95d7671b2588664c112995efb743a877872ba36a8fccbaf7d318c"
+    }
+  ],
+  "conflicts" : {
+    "path" : "_conflicts/tools.yaml",
+    "sha256" : "589308f7aab0b6f79db06e1c11bdd4a6b3c1021d04c0c6d7b83265a745a25197"
+  },
+  "presets" : [
+    {
+      "apps" : [
+        "com.apple.Safari",
+        "com.google.Chrome",
+        "org.mozilla.firefox",
+        "company.thebrowser.Browser",
+        "com.microsoft.edgemac"
+      ],
+      "files" : [
+        "browsers/browsers.yaml"
+      ],
+      "id" : "browsers",
+      "name" : "Browsers",
+      "runsCode" : false,
+      "sha256" : "3448240e64e254ab91a4615ac1943ce929b6f790a42d38f617ca702161a34e31",
+      "summary" : "Slide along the bottom edge through the tabs, swipe on the left edge for back and forward."
+    },
+    {
+      "apps" : [
+        "com.blackmagic-design.DaVinciResolve",
+        "com.blackmagic-design.DaVinciResolveLite"
+      ],
+      "files" : [
+        "davinci-resolve/davinci-resolve.yaml"
+      ],
+      "id" : "davinci-resolve",
+      "name" : "DaVinci Resolve",
+      "runsCode" : false,
+      "sha256" : "df6687c50b210ca9d301352bd271682d365b7f8254630b22cc4b397101da4585",
+      "summary" : "Jog along the bottom edge, timeline zoom on the right edge."
+    },
+    {
+      "apps" : [
+        "*"
+      ],
+      "files" : [
+        "desk/desk.yaml"
+      ],
+      "id" : "desk",
+      "name" : "Desk",
+      "runsCode" : false,
+      "sha256" : "1d43f28b047a537e5b0848dc15bf5aef787d6cd8fd9fedb420cbc9ef39a89dae",
+      "summary" : "A second Magic Trackpad as a control desk: buttons, faders and an XY pad, the pointer stays put."
+    },
+    {
+      "apps" : [
+        "com.figma.Desktop"
+      ],
+      "files" : [
+        "figma/figma.yaml"
+      ],
+      "id" : "figma",
+      "name" : "Figma",
+      "runsCode" : false,
+      "sha256" : "39e8528ff517ffaf34a84798054e4d2fd592c9e276a2819dc6ba291b912c394b",
+      "summary" : "Zoom on the right edge, swipe along the bottom edge through the frames."
+    },
+    {
+      "apps" : [
+        "com.apple.FinalCut"
+      ],
+      "files" : [
+        "final-cut-pro/final-cut-pro.yaml"
+      ],
+      "id" : "final-cut-pro",
+      "name" : "Final Cut Pro",
+      "runsCode" : false,
+      "sha256" : "bc00bf1b878ec678103dc590e40e99da15ed9ade4b3980466e03bc1307a37596",
+      "summary" : "Jog along the bottom edge, timeline zoom on the right edge."
+    },
+    {
+      "apps" : [
+        "*"
+      ],
+      "files" : [
+        "history/history.yaml"
+      ],
+      "id" : "history",
+      "name" : "History",
+      "runsCode" : false,
+      "sha256" : "c6217a5a18033a338d37a52631611e885b389fc588a44b679731dcadc564e97c",
+      "summary" : "Slide along the left edge through the last 20 texts you copied, lift to paste the one shown; slide along the right edge through the windows of the frontmost app, lift to bring it forward."
+    },
+    {
+      "apps" : [
+        "*"
+      ],
+      "files" : [
+        "home-assistant/home-assistant.yaml"
+      ],
+      "id" : "home-assistant",
+      "name" : "Home Assistant",
+      "runsCode" : true,
+      "sha256" : "a8e4d56dcd9feb4a083f88887a8c5369418ba61091d26008ebe50d3d2712b259",
+      "summary" : "The left edge dims a light step by step, a double tap top left toggles it."
+    },
+    {
+      "apps" : [
+        "com.jetbrains.intellij",
+        "com.jetbrains.intellij.ce"
+      ],
+      "files" : [
+        "intellij-idea/intellij-idea.yaml"
+      ],
+      "id" : "intellij-idea",
+      "name" : "IntelliJ IDEA",
+      "runsCode" : false,
+      "sha256" : "c1d4afd00af9888458ca0cc4355599f489bd12ddde38a851d03a0c1158b3bd03",
+      "summary" : "Navigate back and forward along the bottom edge, run from the top-right corner."
+    },
+    {
+      "apps" : [
+        "com.apple.iWork.Keynote",
+        "com.microsoft.Powerpoint"
+      ],
+      "files" : [
+        "keynote-and-powerpoint/keynote-and-powerpoint.yaml"
+      ],
+      "id" : "keynote-and-powerpoint",
+      "name" : "Slides",
+      "runsCode" : false,
+      "sha256" : "3c6fe03dbeb423099591265c7763ba6c7d4d9180195b43d93648b2e437e8dd0a",
+      "summary" : "Swipe along the bottom edge for the next or previous slide."
+    },
+    {
+      "apps" : [
+        "com.microsoft.teams2",
+        "com.microsoft.teams"
+      ],
+      "files" : [
+        "microsoft-teams/microsoft-teams.yaml"
+      ],
+      "id" : "microsoft-teams",
+      "name" : "Microsoft Teams",
+      "runsCode" : false,
+      "sha256" : "6bc7615700b1413f61a09f19349e1894a531b58553538c6bd38956504925c3f1",
+      "summary" : "Double-tap the top-right corner to switch the microphone on or off."
+    },
+    {
+      "apps" : [
+        "*"
+      ],
+      "files" : [
+        "pomodoro/pomodoro.yaml",
+        "pomodoro/pomodoro.js"
+      ],
+      "id" : "pomodoro",
+      "name" : "Pomodoro",
+      "runsCode" : true,
+      "sha256" : "cda13d25343c30e4f389546846aca1a870eaa9a8eba2a979a5c2c8863884fa85",
+      "summary" : "A Pomodoro timer on the top-left corner: a double tap starts 25 minutes (or shows what is left), a long press stops it."
+    },
+    {
+      "apps" : [
+        "*"
+      ],
+      "files" : [
+        "shortcuts/shortcuts.yaml"
+      ],
+      "id" : "shortcuts",
+      "name" : "Shortcuts",
+      "runsCode" : true,
+      "sha256" : "14e7fb447b8e09774fb432074380c2542f939848d4d124843e00f281ecff2004",
+      "summary" : "Run your Shortcuts from corners, tap rhythms and letters drawn with Fn."
+    },
+    {
+      "apps" : [
+        "com.apple.dt.Xcode"
+      ],
+      "files" : [
+        "xcode/xcode.yaml"
+      ],
+      "id" : "xcode",
+      "name" : "Xcode",
+      "runsCode" : false,
+      "sha256" : "bb0d46777cf26de2595ef31ef07b93f6e24bf12cd733a6d4ab346e7e63cd72f7",
+      "summary" : "Navigate back and forward along the bottom edge, build and run from the top-right corner."
+    },
+    {
+      "apps" : [
+        "us.zoom.xos"
+      ],
+      "files" : [
+        "zoom/zoom.yaml"
+      ],
+      "id" : "zoom",
+      "name" : "Zoom",
+      "runsCode" : false,
+      "sha256" : "ca87db7183d89ea038fe5cb08bdaf7e33417469eccaea9856b83588910ddb61f",
+      "summary" : "Rest a finger in the top-right corner to talk (space unmutes while held), double-tap it to switch the microphone on or off."
+    }
+  ],
+  "version" : 1
+}

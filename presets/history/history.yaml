@@ -1,0 +1,10 @@
+# History scrubbing: slide along the left edge through the last 20 texts you copied, lift to paste
+# the one shown; slide along the right edge through the windows of the frontmost app, lift to bring
+# it forward. The clipboard history stays in memory and skips what password managers mark as secret.
+# This replaces volume and brightness on those edges in every app; use match: with bundle
+# identifiers instead of "*" to have it only in some apps.
+name: History
+match: ["*"]
+zones:
+  left: clipboard
+  right: windows

@@ -1,0 +1,31 @@
+# Home Assistant: the left edge dims a light step by step, a double tap top left toggles it.
+#
+# Before importing:
+#   1. In Home Assistant, create a long-lived access token (your profile → Security).
+#   2. Save it in ~/.config/tapboard/ha-token (only the token, nothing else), readable only by you:
+#        mkdir -p ~/.config/tapboard && pbpaste > ~/.config/tapboard/ha-token && chmod 600 ~/.config/tapboard/ha-token
+#   3. Replace homeassistant.local:8123 and light.desk below with your address and light.
+#
+# tapboard runs the commands with zsh; nothing here leaves your network.
+name: Home Assistant
+match: ["*"]
+zones:
+  left:
+    control: slider
+    detent: 6   # mm per 10 % step
+    up:
+      shell: >-
+        curl -s -X POST -H "Authorization: Bearer $(cat ~/.config/tapboard/ha-token)"
+        -H "Content-Type: application/json" -d '{"entity_id": "light.desk", "brightness_step_pct": 10}'
+        http://homeassistant.local:8123/api/services/light/turn_on
+    down:
+      shell: >-
+        curl -s -X POST -H "Authorization: Bearer $(cat ~/.config/tapboard/ha-token)"
+        -H "Content-Type: application/json" -d '{"entity_id": "light.desk", "brightness_step_pct": -10}'
+        http://homeassistant.local:8123/api/services/light/turn_on
+  corner.topLeft:
+    double:
+      shell: >-
+        curl -s -X POST -H "Authorization: Bearer $(cat ~/.config/tapboard/ha-token)"
+        -H "Content-Type: application/json" -d '{"entity_id": "light.desk"}'
+        http://homeassistant.local:8123/api/services/light/toggle

@@ -1,0 +1,18 @@
+# Browsers: slide along the bottom edge through the tabs, swipe on the left edge for back and forward.
+# Back and forward use the arrow keys: cmd+[ and cmd+] need option on many layouts (German, French).
+name: Browsers
+match:
+  - com.apple.Safari
+  - com.google.Chrome
+  - org.mozilla.firefox
+  - company.thebrowser.Browser
+  - com.microsoft.edgemac
+zones:
+  bottom:
+    control: jog
+    detent: 12           # one tab per 12 mm
+    action: { key: { backward: "ctrl+shift+tab", forward: "ctrl+tab" } }
+  left:
+    control: swipe
+    action: { key: { backward: "cmd+left", forward: "cmd+right" } }
+

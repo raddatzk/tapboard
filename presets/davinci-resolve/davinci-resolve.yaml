@@ -1,0 +1,21 @@
+# DaVinci Resolve: jog along the bottom edge, timeline zoom on the right edge.
+name: DaVinci Resolve
+match:
+  - com.blackmagic-design.DaVinciResolve
+  - com.blackmagic-design.DaVinciResolveLite
+extends: default
+zones:
+  bottom:
+    control: jog
+    detent: 2            # mm per frame
+    action: { key: { backward: "left", forward: "right" } }
+  right:
+    control: slider
+    detent: 6
+    action: { key: { up: "cmd+=", down: "cmd+-" } }
+  corner.topRight:
+    double: { key: "space" }       # play / stop
+  corner.topLeft:
+    double: { key: "cmd+z" }
+    long: { key: "cmd+shift+z" }
+

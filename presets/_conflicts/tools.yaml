@@ -1,0 +1,18 @@
+# Other apps that read the trackpad or move the pointer: while one runs, onboarding and Settings →
+# Diagnostics warn that it may fight tapboard over the same touches. A name matches a running app
+# with exactly that name, or whose bundle identifier has it as one part (com.example.multitouch),
+# ignoring case.
+tools:
+  - BetterTouchTool
+  - Brink
+  - EdgeBar
+  - MacFader
+  - TrackEdge
+  - Slidr
+  - PadRail
+  - Kinara
+  - EdgePad
+  - Jitouch
+  - Swish
+  - Multitouch
+  - MiddleClick

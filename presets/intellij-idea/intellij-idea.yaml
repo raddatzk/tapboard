@@ -1,0 +1,13 @@
+# IntelliJ IDEA: navigate back and forward along the bottom edge, run from the top-right corner.
+name: IntelliJ IDEA
+match:
+  - com.jetbrains.intellij
+  - com.jetbrains.intellij.ce
+zones:
+  bottom:
+    control: swipe
+    action: { key: { backward: "cmd+opt+left", forward: "cmd+opt+right" } }
+  corner.topRight:
+    double: { key: "ctrl+r" }      # run
+    long: { key: "ctrl+d" }        # debug
+

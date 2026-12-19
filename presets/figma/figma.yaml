@@ -1,0 +1,13 @@
+# Figma: zoom on the right edge, swipe along the bottom edge through the frames.
+name: Figma
+match:
+  - com.figma.Desktop
+zones:
+  right:
+    control: slider
+    detent: 5
+    action: { key: { up: "cmd+=", down: "cmd+-" } }
+  bottom:
+    control: swipe
+    action: { key: { backward: "shift+n", forward: "n" } }
+

@@ -1,0 +1,13 @@
+# Microsoft Teams: double-tap the top-right corner to switch the microphone on or off.
+# Push-to-talk: rest a finger there (check the key under Teams settings → Privacy).
+name: Microsoft Teams
+match:
+  - com.microsoft.teams2
+  - com.microsoft.teams
+zones:
+  corner.topRight:
+    double: { key: "cmd+shift+m" }
+    hold: "opt+space"
+  corner.bottomRight:
+    double: { key: "cmd+shift+o" }  # camera on/off
+

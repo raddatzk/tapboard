@@ -1,0 +1,15 @@
+# DaVinci Resolve: playback, marks and cuts, offered first in the action library.
+apps: [com.blackmagic-design.DaVinciResolve, com.blackmagic-design.DaVinciResolveLite]
+shortcuts:
+  - { name: { en: "Play backwards (J)", de: "Rückwärts abspielen (J)" }, key: j }
+  - { name: { en: "Stop (K)", de: "Stopp (K)" }, key: k }
+  - { name: { en: "Play forwards (L)", de: "Vorwärts abspielen (L)" }, key: l }
+  - { name: { en: "Mark In", de: "In-Punkt setzen" }, key: i }
+  - { name: { en: "Mark Out", de: "Out-Punkt setzen" }, key: o }
+  - { name: { en: "Blade", de: "Schneiden" }, key: "cmd+b" }
+  - { name: { en: "Previous edit", de: "Vorheriger Schnitt" }, key: up }
+  - { name: { en: "Next edit", de: "Nächster Schnitt" }, key: down }
+  - { name: { en: "Previous frame", de: "Vorheriges Bild" }, key: left }
+  - { name: { en: "Next frame", de: "Nächstes Bild" }, key: right }
+  - { name: { en: "Ripple delete", de: "Ripple-Löschen" }, key: "shift+delete" }
+  - { name: { en: "Add marker", de: "Marker hinzufügen" }, key: m }

@@ -1,0 +1,12 @@
+# Zoom: rest a finger in the top-right corner to talk (space unmutes while held),
+# double-tap it to switch the microphone on or off.
+name: Zoom
+match:
+  - us.zoom.xos
+zones:
+  corner.topRight:
+    hold: "space"
+    double: { key: "cmd+shift+a" }
+  corner.bottomRight:
+    double: { key: "cmd+shift+v" }  # camera on/off
+

@@ -1,0 +1,19 @@
+# Run your Shortcuts from corners, tap rhythms and letters drawn with Fn. Create shortcuts with these names, or change them.
+#
+# - Bottom right: a single tap runs "Focus On", a double tap "Focus Off".
+# - Bottom right rhythms: short-short-long runs "Start Meeting", long-long "Log Water".
+# - Hold Fn and draw a letter anywhere on the trackpad: M opens Mail, T Terminal, N a new note.
+#   Set System Settings → Keyboard → "Press 🌐 key to" to "Do Nothing", or Fn opens the emoji picker.
+name: Shortcuts
+match: ["*"]
+zones:
+  corner.bottomRight:
+    tap: { shortcut: "Focus On" }
+    double: { shortcut: "Focus Off" }
+    patterns:
+      "..-": { shortcut: "Start Meeting" }
+      "--": { shortcut: "Log Water" }
+glyphs:
+  M: { shell: "open -a Mail" }
+  T: { shell: "open -a Terminal" }
+  "N": { shortcut: "New Note" }   # quote N and Y: YAML reads them as no and yes

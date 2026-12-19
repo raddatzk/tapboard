@@ -1,0 +1,8 @@
+# A Pomodoro timer on the top-left corner: a double tap starts 25 minutes (or shows what is
+# left), a long press stops it. The logic is in pomodoro.js, next to this file.
+name: Pomodoro
+match: ["*"]
+zones:
+  corner.topLeft:
+    double: { jsFile: pomodoro.js }
+    long: { js: "tapboard.state.pomodoro = null; tapboard.run({ shell: 'pkill -f tapboard-pomodoro' }); tapboard.hud('Pomodoro stopped', 'stop.fill'); tapboard.haptic('strong')" }

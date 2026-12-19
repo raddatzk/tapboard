@@ -1,0 +1,16 @@
+# Final Cut Pro: jog along the bottom edge, timeline zoom on the right edge.
+name: Final Cut Pro
+match:
+  - com.apple.FinalCut
+zones:
+  bottom:
+    control: jog
+    detent: 2
+    action: { key: { backward: "left", forward: "right" } }
+  right:
+    control: slider
+    detent: 6
+    action: { key: { up: "cmd+=", down: "cmd+-" } }
+  corner.topRight:
+    double: { key: "space" }
+

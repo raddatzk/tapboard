@@ -1,0 +1,12 @@
+# Xcode: navigate back and forward along the bottom edge, build and run from the top-right corner.
+name: Xcode
+match:
+  - com.apple.dt.Xcode
+zones:
+  bottom:
+    control: swipe
+    action: { key: { backward: "ctrl+cmd+left", forward: "ctrl+cmd+right" } }
+  corner.topRight:
+    double: { key: "cmd+r" }
+    long: { key: "cmd+." }         # stop
+

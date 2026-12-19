@@ -1,0 +1,12 @@
+# Presenting: swipe along the bottom edge for the next or previous slide.
+name: Slides
+match:
+  - com.apple.iWork.Keynote
+  - com.microsoft.Powerpoint
+zones:
+  bottom:
+    control: swipe
+    action: { key: { backward: "left", forward: "right" } }
+  corner.topLeft:
+    double: { key: "b" }           # black screen while presenting
+

@@ -1,0 +1,10 @@
+# Browsers: tabs and history, offered first in the action library.
+apps: [com.apple.Safari, com.google.Chrome, org.mozilla.firefox, company.thebrowser.Browser, com.microsoft.edgemac]
+shortcuts:
+  - { name: { en: "Back", de: "Zurück" }, key: "cmd+left" }
+  - { name: { en: "Forward", de: "Vorwärts" }, key: "cmd+right" }
+  - { name: { en: "New tab", de: "Neuer Tab" }, key: "cmd+t" }
+  - { name: { en: "Reopen closed tab", de: "Geschlossenen Tab wieder öffnen" }, key: "shift+cmd+t" }
+  - { name: { en: "Next tab", de: "Nächster Tab" }, key: "ctrl+tab" }
+  - { name: { en: "Previous tab", de: "Vorheriger Tab" }, key: "ctrl+shift+tab" }
+  - { name: { en: "Reload", de: "Neu laden" }, key: "cmd+r" }

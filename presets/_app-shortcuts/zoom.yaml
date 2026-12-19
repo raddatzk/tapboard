@@ -1,0 +1,5 @@
+# Zoom: microphone and camera, offered first in the action library.
+apps: [us.zoom.xos]
+shortcuts:
+  - { name: { en: "Mute or unmute", de: "Stummschalten ein/aus" }, key: "shift+cmd+a" }
+  - { name: { en: "Camera on or off", de: "Kamera ein/aus" }, key: "shift+cmd+v" }

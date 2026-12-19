@@ -1,0 +1,38 @@
+# A second Magic Trackpad as a control desk: buttons, faders and an XY pad, the pointer stays put. Switch it on with Roles → Control Desk above the trackpad in the app window.
+# Two pages, switched by swiping sideways with two fingers:
+#   1. Six buttons and two faders: the Stream Deck replacement from the roadmap (v0.3).
+#   2. MIDI: an XY pad and two faders for a DAW (map them with MIDI learn; the source is "tapboard").
+name: Desk
+match: ["*"]
+grid:
+  pages:
+    - name: Controls
+      columns: 4
+      rows: 3
+      cells:
+        - [mute, playPause, null, null]
+        - [{ key: "cmd+shift+4" }, { shortcut: "Focus On" }, null, null]
+        - [previousTrack, nextTrack, null, null]
+      controls:
+        - fader: volume
+          at: [2, 0]
+          size: [1, 3]
+        - fader: brightness
+          at: [3, 0]
+          size: [1, 3]
+    - name: MIDI
+      columns: 4
+      rows: 3
+      controls:
+        - xy: { x: { cc: 20 }, y: { cc: 21 } }
+          name: Filter
+          at: [0, 0]
+          size: [2, 3]
+        - fader: { cc: 7 }
+          name: Level
+          at: [2, 0]
+          size: [1, 3]
+        - fader: { cc: 10 }
+          name: Pan
+          at: [3, 0]
+          size: [1, 3]

@@ -1,0 +1,105 @@
+# XcodeGen project for tapboard (docs/CONCEPT.md "Architecture & tech stack"). The .xcodeproj is
+# generated and not in git; run `make generate` after changing this file. The app target links the
+# local Swift package in Packages/Tapboard.
+name: tapboard
+
+options:
+  bundleIdPrefix: me.raddatz
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+  minimumXcodeGenVersion: "2.44.0"
+
+packages:
+  Tapboard:
+    path: Packages/Tapboard
+  # Self-updates for the direct download (CONCEPT.md "Distribution"): the second and last
+  # third-party dependency.
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: "2.11.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: MDQY93XVHF
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    # No App Sandbox: tapboard loads a private framework and runs an active event tap
+    # (CONCEPT.md "Non-goals").
+    ENABLE_APP_SANDBOX: NO
+    # One binary even in Debug: `make sign` re-signs the app with the team identity, and a separate
+    # tapboard.debug.dylib would keep its ad-hoc signature, which dyld refuses ("different Team IDs").
+    ENABLE_DEBUG_DYLIB: NO
+    # Localization (CONCEPT.md roadmap): English source, texts in App/Localizable.xcstrings; the
+    # compiler lists every localizable literal (stringsdata), `make strings` checks the catalog.
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    # The public half of tapboard's Sparkle signing key (keychain account "tapboard", docs/RELEASE.md
+    # "Sparkle key"). Updates must be signed with its private half.
+    SPARKLE_PUBLIC_KEY: "KXO+dRRt8YW8jT/u0UuOuwUkyxtPYmW0B05rL6pSZcE="
+    MARKETING_VERSION: "0.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  tapboard:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      # The app's texts, English and their translations (`make strings`).
+      - path: App/Localizable.xcstrings
+      # The preset catalog as it was at build time, for when GitHub can't be reached.
+      - path: presets
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: Tapboard
+        product: TapboardCore
+      - package: Tapboard
+        product: MultitouchBridge
+      - package: Tapboard
+        product: InputGate
+      - package: Tapboard
+        product: Haptics
+      - package: Tapboard
+        product: SystemControls
+      - package: Tapboard
+        product: Profiles
+      - package: Tapboard
+        product: ActionRunner
+      - package: Tapboard
+        product: MIDIOut
+      - package: Tapboard
+        product: Scripting
+      - package: Sparkle
+        product: Sparkle
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: me.raddatz.tapboard
+        PRODUCT_NAME: tapboard
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: tapboard
+        CFBundleDisplayName: tapboard
+        CFBundleExecutable: tapboard
+        CFBundlePackageType: APPL
+        CFBundleShortVersionString: "0.0.1"
+        CFBundleVersion: "1"
+        LSMinimumSystemVersion: "27.0"
+        # Where the preset catalog lives (presets/README.md); the app fetches index.json from here.
+        TapboardPresetsURL: "https://raw.githubusercontent.com/raddatzk/tapboard/main/presets/"
+        # Menu bar only, no Dock icon (CONCEPT.md "UX").
+        LSUIElement: true
+        CFBundleDevelopmentRegion: en
+        NSHumanReadableCopyright: "MIT License"
+        # Sparkle (CONCEPT.md "Distribution"): the appcast of the latest GitHub release, checked
+        # once a day unless switched off in Settings. Updates must be signed with the EdDSA key
+        # whose public half is SUPublicEDKey; without a key the updater stays off.
+        SUFeedURL: "https://github.com/raddatzk/tapboard/releases/latest/download/appcast.xml"
+        SUPublicEDKey: "$(SPARKLE_PUBLIC_KEY)"
+        SUEnableAutomaticChecks: true
+        SUScheduledCheckInterval: 86400
+        SUVerifyUpdateBeforeExtraction: true

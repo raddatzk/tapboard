@@ -1,0 +1,5626 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    " (%@ in front)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " (%@ im Vordergrund)"
+          }
+        }
+      }
+    },
+    " copy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Kopie"
+          }
+        }
+      }
+    },
+    " · ch %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · Kanal %lld"
+          }
+        }
+      }
+    },
+    "%@ %lld percent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %lld Prozent"
+          }
+        }
+      }
+    },
+    "%@ (from %@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (aus %@)"
+          }
+        }
+      }
+    },
+    "%@ corner" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "%@ corner, %@: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@: %@"
+          }
+        }
+      }
+    },
+    "%@ is running. It may react to the same touches: switch off its trackpad edges and corners, or quit it, to avoid double actions." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ läuft. Es reagiert womöglich auf dieselben Berührungen: Schalte dort die Trackpad-Ränder und -Ecken aus oder beende es, damit nichts doppelt ausgelöst wird."
+          }
+        }
+      }
+    },
+    "%@: nothing set" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: nichts belegt"
+          }
+        }
+      }
+    },
+    "%lld columns" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Spalten"
+          }
+        }
+      }
+    },
+    "%lld of %lld tried" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld ausprobiert"
+          }
+        }
+      }
+    },
+    "%lld pages" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Seiten"
+          }
+        }
+      }
+    },
+    "%lld rhythms" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Rhythmen"
+          }
+        }
+      }
+    },
+    "%lld rows" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Zeilen"
+          }
+        }
+      }
+    },
+    "%lld tall" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hoch"
+          }
+        }
+      }
+    },
+    "%lld texts in memory" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Texte im Speicher"
+          }
+        }
+      }
+    },
+    "%lld warning(s)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Warnung(en)"
+          }
+        }
+      }
+    },
+    "%lld wide" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld breit"
+          }
+        }
+      }
+    },
+    "+%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld"
+          }
+        }
+      }
+    },
+    "1 page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Seite"
+          }
+        }
+      }
+    },
+    "1 rhythm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Rhythmus"
+          }
+        }
+      }
+    },
+    "1 text in memory" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Text im Speicher"
+          }
+        }
+      }
+    },
+    "A fader runs along its longer side and jumps to the finger, like a real one. It covers the buttons under it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Fader verläuft entlang seiner längeren Seite und springt zum Finger, wie ein echter. Er verdeckt die Tasten darunter."
+          }
+        }
+      }
+    },
+    "A jog wheel: one action for every detent along the edge, as long as the finger keeps moving." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Jog-Wheel: eine Aktion für jede Raststufe entlang des Rands, solange sich der Finger bewegt."
+          }
+        }
+      }
+    },
+    "A resting finger counted as a long press. A longer long press needs a more deliberate rest." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein aufliegender Finger zählte als langes Drücken. Eine längere Dauer für langes Drücken verlangt ein bewussteres Auflegen."
+          }
+        }
+      }
+    },
+    "A second finger joined: normal gestures" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein zweiter Finger kam hinzu: normale Gesten"
+          }
+        }
+      }
+    },
+    "A single tap in a corner is easy to hit by accident. A double tap is safer: move the action there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein einzelnes Tippen in einer Ecke passiert leicht aus Versehen. Doppeltippen ist sicherer: Verschieb die Aktion dorthin."
+          }
+        }
+      }
+    },
+    "A single tap only fires once the double-tap window has passed, if the corner also has a double tap. “Hold a key” keeps the key down while the finger rests (push-to-talk)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein einzelnes Tippen löst erst aus, wenn das Doppeltipp-Fenster abgelaufen ist, falls die Ecke auch ein Doppeltippen hat. „Taste halten“ hält die Taste gedrückt, solange der Finger aufliegt (Push-to-Talk)."
+          }
+        }
+      }
+    },
+    "A tick, then an end stop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Tick, dann ein Anschlag"
+          }
+        }
+      }
+    },
+    "About tapboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über tapboard"
+          }
+        }
+      }
+    },
+    "Accessibility" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedienungshilfen"
+          }
+        }
+      }
+    },
+    "Action" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktion"
+          }
+        }
+      }
+    },
+    "Activity" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivität"
+          }
+        }
+      }
+    },
+    "Actual Size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originalgröße"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen"
+          }
+        }
+      }
+    },
+    "Add %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite hinzufügen"
+          }
+        }
+      }
+    },
+    "Add an App…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App hinzufügen…"
+          }
+        }
+      }
+    },
+    "Add App…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App hinzufügen…"
+          }
+        }
+      }
+    },
+    "Add Control" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerelement hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Letter…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchstaben hinzufügen…"
+          }
+        }
+      }
+    },
+    "Add Preset" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset hinzufügen"
+          }
+        }
+      }
+    },
+    "Added" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzugefügt"
+          }
+        }
+      }
+    },
+    "All" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle"
+          }
+        }
+      }
+    },
+    "All Apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Apps"
+          }
+        }
+      }
+    },
+    "All apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Apps"
+          }
+        }
+      }
+    },
+    "All tried. Each edge and corner can do something else: click it in the app window." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles ausprobiert. Jeder Rand und jede Ecke kann auch etwas anderes: Klicke im App-Fenster darauf."
+          }
+        }
+      }
+    },
+    "Allow in Login Items…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Anmeldeobjekten erlauben…"
+          }
+        }
+      }
+    },
+    "Allow tapboard under Login Items to finish." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube tapboard unter Anmeldeobjekte, um abzuschließen."
+          }
+        }
+      }
+    },
+    "and %lld more" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "und %lld weitere"
+          }
+        }
+      }
+    },
+    "Announce levels and actions with VoiceOver" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werte und Aktionen mit VoiceOver ansagen"
+          }
+        }
+      }
+    },
+    "App not installed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App nicht installiert"
+          }
+        }
+      }
+    },
+    "App Windows" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Fenster"
+          }
+        }
+      }
+    },
+    "AppleScript" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AppleScript"
+          }
+        }
+      }
+    },
+    "AppleScript: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AppleScript: %@"
+          }
+        }
+      }
+    },
+    "AppleScript…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AppleScript…"
+          }
+        }
+      }
+    },
+    "Apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps"
+          }
+        }
+      }
+    },
+    "App…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App…"
+          }
+        }
+      }
+    },
+    "Arrow Down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeil nach unten"
+          }
+        }
+      }
+    },
+    "Arrow keys right / left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeiltasten rechts / links"
+          }
+        }
+      }
+    },
+    "Arrow keys up / down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeiltasten oben / unten"
+          }
+        }
+      }
+    },
+    "Arrow Left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeil nach links"
+          }
+        }
+      }
+    },
+    "Arrow Right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeil nach rechts"
+          }
+        }
+      }
+    },
+    "Arrow Up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeil nach oben"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
+          }
+        }
+      }
+    },
+    "Bottom edge" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterer Rand"
+          }
+        }
+      }
+    },
+    "Bottom left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecke unten links"
+          }
+        }
+      }
+    },
+    "Bottom right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecke unten rechts"
+          }
+        }
+      }
+    },
+    "Brighter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heller"
+          }
+        }
+      }
+    },
+    "Brightness" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helligkeit"
+          }
+        }
+      }
+    },
+    "Browse Presets…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presets durchsuchen…"
+          }
+        }
+      }
+    },
+    "Build Mine on It" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meins darauf aufbauen"
+          }
+        }
+      }
+    },
+    "Build on It" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darauf aufbauen"
+          }
+        }
+      }
+    },
+    "Build “%@” on the preset?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ auf dem Preset aufbauen?"
+          }
+        }
+      }
+    },
+    "Building Blocks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bausteine"
+          }
+        }
+      }
+    },
+    "Builds on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baut auf"
+          }
+        }
+      }
+    },
+    "Builds on the preset “%@”, which is switched off: unset zones come from Standard." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baut auf dem Preset „%@“ auf, das ausgeschaltet ist: Nicht gesetzte Zonen kommen von Standard."
+          }
+        }
+      }
+    },
+    "Built-in trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingebautes Trackpad"
+          }
+        }
+      }
+    },
+    "Button, row %lld, column %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taste, Zeile %lld, Spalte %lld"
+          }
+        }
+      }
+    },
+    "Came with this version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kam mit dieser Version"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Category" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorie"
+          }
+        }
+      }
+    },
+    "CC %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CC %lld"
+          }
+        }
+      }
+    },
+    "CC %lld · ch %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CC %lld · Kanal %lld"
+          }
+        }
+      }
+    },
+    "Change any zone to make it yours: your changes are saved as your own profile on top of the preset, and updates still reach the zones you leave alone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändere eine beliebige Zone, um es zu deinem zu machen: Deine Änderungen werden als eigenes Profil über dem Preset gesichert, und Updates erreichen weiterhin die Zonen, die du nicht anfasst."
+          }
+        }
+      }
+    },
+    "Change Layout" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout ändern"
+          }
+        }
+      }
+    },
+    "Channel: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanal: %lld"
+          }
+        }
+      }
+    },
+    "Check for updates every day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Täglich nach Updates suchen"
+          }
+        }
+      }
+    },
+    "Check for Updates…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Updates suchen…"
+          }
+        }
+      }
+    },
+    "Check Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt prüfen"
+          }
+        }
+      }
+    },
+    "Choose a layout" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout wählen"
+          }
+        }
+      }
+    },
+    "Choose an Action…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktion wählen…"
+          }
+        }
+      }
+    },
+    "Choose Folder…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner wählen…"
+          }
+        }
+      }
+    },
+    "Choose profiles, scripts or a preset folder to copy into the profiles folder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle Profile, Skripte oder einen Preset-Ordner, die in den Profilordner kopiert werden."
+          }
+        }
+      }
+    },
+    "Choose the app this profile is for." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die App für dieses Profil."
+          }
+        }
+      }
+    },
+    "Choose the folder tapboard reads profiles from. A folder in iCloud Drive keeps them in sync between Macs." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle den Ordner, aus dem tapboard Profile liest. Ein Ordner in iCloud Drive hält sie zwischen Macs synchron."
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leeren"
+          }
+        }
+      }
+    },
+    "Clear History" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf löschen"
+          }
+        }
+      }
+    },
+    "Click a button, fader or XY pad to change it. On the trackpad, swipe sideways with two fingers to switch pages." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf eine Taste, einen Fader oder ein XY-Pad, um es zu ändern. Wische auf dem Trackpad mit zwei Fingern seitwärts, um die Seite zu wechseln."
+          }
+        }
+      }
+    },
+    "Click an edge or a corner" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf einen Rand oder eine Ecke"
+          }
+        }
+      }
+    },
+    "Click, then press the key combination" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicken, dann die Tastenkombination drücken"
+          }
+        }
+      }
+    },
+    "Clipboard history" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf der Zwischenablage"
+          }
+        }
+      }
+    },
+    "clipboard history" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf der Zwischenablage"
+          }
+        }
+      }
+    },
+    "Clipboard history is empty" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf der Zwischenablage ist leer"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Close Tab or Window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab oder Fenster schließen"
+          }
+        }
+      }
+    },
+    "Column %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spalte %lld"
+          }
+        }
+      }
+    },
+    "Command" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Befehl"
+          }
+        }
+      }
+    },
+    "Confirm swipes and taps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wischen und Tippen bestätigen"
+          }
+        }
+      }
+    },
+    "Contacts wider than 10 mm count as a palm. Use a fingertip, not the flat finger." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakte breiter als 10 mm zählen als Handballen. Nimm eine Fingerspitze, nicht den flachen Finger."
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        }
+      }
+    },
+    "Control" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerung"
+          }
+        }
+      }
+    },
+    "Control Desk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerpult"
+          }
+        }
+      }
+    },
+    "Control Desk (no pointer)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerpult (kein Zeiger)"
+          }
+        }
+      }
+    },
+    "Control desk pages" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerpult-Seiten"
+          }
+        }
+      }
+    },
+    "Controller (CC): %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller (CC): %lld"
+          }
+        }
+      }
+    },
+    "Controls" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerelemente"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieren"
+          }
+        }
+      }
+    },
+    "Copy of This Page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopie dieser Seite"
+          }
+        }
+      }
+    },
+    "Corner size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eckengröße"
+          }
+        }
+      }
+    },
+    "Corner touch rested too long for a tap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eckberührung lag zu lange für ein Tippen auf"
+          }
+        }
+      }
+    },
+    "Corners %.0f mm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecken %.0f mm"
+          }
+        }
+      }
+    },
+    "Could not create the profile: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil konnte nicht erstellt werden: %@"
+          }
+        }
+      }
+    },
+    "Couldn't save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Couldn’t add the preset" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset konnte nicht hinzugefügt werden"
+          }
+        }
+      }
+    },
+    "Cut" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausschneiden"
+          }
+        }
+      }
+    },
+    "Darker" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dunkler"
+          }
+        }
+      }
+    },
+    "Decisions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entscheidungen"
+          }
+        }
+      }
+    },
+    "Detent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raststufe"
+          }
+        }
+      }
+    },
+    "Diagnostics" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnose"
+          }
+        }
+      }
+    },
+    "Display brightness" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmhelligkeit"
+          }
+        }
+      }
+    },
+    "Display Sleep" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirm-Ruhezustand"
+          }
+        }
+      }
+    },
+    "Distance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distanz"
+          }
+        }
+      }
+    },
+    "Does nothing yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht belegt"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "double" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "doppelt"
+          }
+        }
+      }
+    },
+    "double tap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doppeltippen"
+          }
+        }
+      }
+    },
+    "Double tap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doppeltippen"
+          }
+        }
+      }
+    },
+    "Double tap (..)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doppeltippen (..)"
+          }
+        }
+      }
+    },
+    "Double tap: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doppeltippen: %@"
+          }
+        }
+      }
+    },
+    "Double-tap window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doppeltipp-Fenster"
+          }
+        }
+      }
+    },
+    "Double-tap window %.0f ms" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doppeltipp-Fenster %.0f ms"
+          }
+        }
+      }
+    },
+    "Down – up drives" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unten – oben steuert"
+          }
+        }
+      }
+    },
+    "Drag the grips to resize" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zieh an den Griffen, um die Größe zu ändern"
+          }
+        }
+      }
+    },
+    "Draw the letter in one stroke, large, as a capital, while holding Fn. Only the letters in the layout are tried." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeichne den Buchstaben in einem Zug, groß, als Großbuchstaben, während du Fn hältst. Nur die Buchstaben im Layout werden geprüft."
+          }
+        }
+      }
+    },
+    "Drives" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuert"
+          }
+        }
+      }
+    },
+    "Duplicate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplizieren"
+          }
+        }
+      }
+    },
+    "Edge touch clicked: a click, not a slider" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Randberührung hat geklickt: ein Klick, kein Schieberegler"
+          }
+        }
+      }
+    },
+    "Edge touch lifted without sliding" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Randberührung endete ohne Schieben"
+          }
+        }
+      }
+    },
+    "Edge touch moved away from the edge: pointer, not a slider" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Randberührung entfernte sich vom Rand: Zeiger, kein Schieberegler"
+          }
+        }
+      }
+    },
+    "Edge width" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Randbreite"
+          }
+        }
+      }
+    },
+    "Edges %.0f mm wide" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ränder %.0f mm breit"
+          }
+        }
+      }
+    },
+    "Edges %.1f mm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ränder %.1f mm"
+          }
+        }
+      }
+    },
+    "Edges and Corners" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ränder und Ecken"
+          }
+        }
+      }
+    },
+    "Edges and corners ignore a touch this soon after a key press. 0 switches it off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ränder und Ecken ignorieren eine Berührung so kurz nach einem Tastendruck. 0 schaltet das aus."
+          }
+        }
+      }
+    },
+    "Edges, corners and profiles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ränder, Ecken und Profile"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit as File" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Datei bearbeiten"
+          }
+        }
+      }
+    },
+    "Empty Page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leere Seite"
+          }
+        }
+      }
+    },
+    "Empty the Trash" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papierkorb leeren"
+          }
+        }
+      }
+    },
+    "Enabled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviert"
+          }
+        }
+      }
+    },
+    "Error: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehler: %@"
+          }
+        }
+      }
+    },
+    "Esc" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esc"
+          }
+        }
+      }
+    },
+    "Escape" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escape"
+          }
+        }
+      }
+    },
+    "Excluded apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgeschlossene Apps"
+          }
+        }
+      }
+    },
+    "Export failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "Exported to %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportiert nach %@."
+          }
+        }
+      }
+    },
+    "Export…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren…"
+          }
+        }
+      }
+    },
+    "Fader" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fader"
+          }
+        }
+      }
+    },
+    "Feel It" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spüren"
+          }
+        }
+      }
+    },
+    "Find" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suchen"
+          }
+        }
+      }
+    },
+    "Follow Updates" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates folgen"
+          }
+        }
+      }
+    },
+    "Follows updates from the catalog" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgt Updates aus dem Katalog"
+          }
+        }
+      }
+    },
+    "For" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für"
+          }
+        }
+      }
+    },
+    "For %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für %@"
+          }
+        }
+      }
+    },
+    "For Every App" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für jede App"
+          }
+        }
+      }
+    },
+    "Forward" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorwärts"
+          }
+        }
+      }
+    },
+    "From the preset catalog" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem Preset-Katalog"
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allgemein"
+          }
+        }
+      }
+    },
+    "Gestures" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesten"
+          }
+        }
+      }
+    },
+    "Get new presets from GitHub" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Presets von GitHub laden"
+          }
+        }
+      }
+    },
+    "Grant Permission…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechtigung erteilen…"
+          }
+        }
+      }
+    },
+    "Grant…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erteilen…"
+          }
+        }
+      }
+    },
+    "Haptic feedback" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptisches Feedback"
+          }
+        }
+      }
+    },
+    "Haptics" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptik"
+          }
+        }
+      }
+    },
+    "Held" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festgehalten"
+          }
+        }
+      }
+    },
+    "Held at this version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dieser Version festgehalten"
+          }
+        }
+      }
+    },
+    "held key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gehaltene Taste"
+          }
+        }
+      }
+    },
+    "Hide App" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App ausblenden"
+          }
+        }
+      }
+    },
+    "Hide tapboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard ausblenden"
+          }
+        }
+      }
+    },
+    "hold" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "halten"
+          }
+        }
+      }
+    },
+    "Hold a key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taste halten"
+          }
+        }
+      }
+    },
+    "Hold Fn and draw a capital letter with one finger anywhere on the trackpad. Only the letters listed here are recognized. Experimental: the shapes are hand-drawn and not measured yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte Fn und zeichne mit einem Finger irgendwo auf dem Trackpad einen Großbuchstaben. Nur die hier aufgeführten Buchstaben werden erkannt. Experimentell: Die Formen sind von Hand gezeichnet und noch nicht vermessen."
+          }
+        }
+      }
+    },
+    "Hold the catalog's newest version instead" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stattdessen die neueste Version des Katalogs festhalten"
+          }
+        }
+      }
+    },
+    "Hold This Version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Version festhalten"
+          }
+        }
+      }
+    },
+    "Hold: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halten: %@"
+          }
+        }
+      }
+    },
+    "Home Assistant: toggle a light" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant: Licht schalten"
+          }
+        }
+      }
+    },
+    "How far from the corner a tap may land." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie weit von der Ecke entfernt ein Tippen landen darf."
+          }
+        }
+      }
+    },
+    "How far from the edge a touch may start." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie weit vom Rand entfernt eine Berührung beginnen darf."
+          }
+        }
+      }
+    },
+    "How far to slide from 0 to 100 %. Shorter is faster." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Weg zum Schieben von 0 bis 100 %. Kürzer ist schneller."
+          }
+        }
+      }
+    },
+    "How far to swipe to skip a track." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie weit du wischst, um einen Titel zu überspringen."
+          }
+        }
+      }
+    },
+    "How long a finger rests in a corner for a long press or a held key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lange ein Finger für langes Drücken oder eine gehaltene Taste in einer Ecke aufliegt."
+          }
+        }
+      }
+    },
+    "https://…, or an app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://… oder eine App"
+          }
+        }
+      }
+    },
+    "HUD off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HUD aus"
+          }
+        }
+      }
+    },
+    "HUD on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HUD an"
+          }
+        }
+      }
+    },
+    "If this edge started by accident, start pointer moves a little further from the edge, or make the edges narrower." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falls dieser Rand versehentlich ausgelöst hat, beginne Zeigerbewegungen etwas weiter vom Rand entfernt oder mach die Ränder schmaler."
+          }
+        }
+      }
+    },
+    "Imported %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ importiert."
+          }
+        }
+      }
+    },
+    "Import…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importieren…"
+          }
+        }
+      }
+    },
+    "In every app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In jeder App"
+          }
+        }
+      }
+    },
+    "In use now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerade aktiv"
+          }
+        }
+      }
+    },
+    "Installed with Homebrew? Updates come here too; `brew upgrade` leaves tapboard alone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Homebrew installiert? Updates kommen trotzdem hierüber; `brew upgrade` lässt tapboard in Ruhe."
+          }
+        }
+      }
+    },
+    "It keeps the pointer still while you use an edge. Reading the trackpad needs no permission, and tapboard never records what you type." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie hält den Zeiger still, während du einen Rand benutzt. Das Trackpad zu lesen braucht keine Berechtigung, und tapboard zeichnet nie auf, was du tippst."
+          }
+        }
+      }
+    },
+    "Its zones stop applying. You can switch it on again in Presets." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seine Zonen gelten nicht mehr. Du kannst es unter Presets wieder einschalten."
+          }
+        }
+      }
+    },
+    "JavaScript" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JavaScript"
+          }
+        }
+      }
+    },
+    "JavaScript: %@…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JavaScript: %@…"
+          }
+        }
+      }
+    },
+    "JavaScript…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JavaScript…"
+          }
+        }
+      }
+    },
+    "Keep Mine" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meins behalten"
+          }
+        }
+      }
+    },
+    "Keep the last %lld texts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die letzten %lld Texte behalten"
+          }
+        }
+      }
+    },
+    "Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taste"
+          }
+        }
+      }
+    },
+    "Keyboard light" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tastaturbeleuchtung"
+          }
+        }
+      }
+    },
+    "Keyboard light down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tastaturbeleuchtung dunkler"
+          }
+        }
+      }
+    },
+    "Keyboard light up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tastaturbeleuchtung heller"
+          }
+        }
+      }
+    },
+    "Keys" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasten"
+          }
+        }
+      }
+    },
+    "Kind" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art"
+          }
+        }
+      }
+    },
+    "Last checked %@. Installed with Homebrew? Updates come here too; `brew upgrade` leaves tapboard alone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt gesucht: %@. Mit Homebrew installiert? Updates kommen trotzdem hierüber; `brew upgrade` lässt tapboard in Ruhe."
+          }
+        }
+      }
+    },
+    "Layout" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout"
+          }
+        }
+      }
+    },
+    "Layouts for your apps, made by the tapboard community. Added presets follow updates; what you change stays yours." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layouts für deine Apps, gemacht von der tapboard-Community. Hinzugefügte Presets folgen Updates; was du änderst, bleibt deins."
+          }
+        }
+      }
+    },
+    "Left edge" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linker Rand"
+          }
+        }
+      }
+    },
+    "Left – right drives" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links – rechts steuert"
+          }
+        }
+      }
+    },
+    "Letter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchstabe"
+          }
+        }
+      }
+    },
+    "Letter %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchstabe %@"
+          }
+        }
+      }
+    },
+    "Letter %@ drawn" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchstabe %@ gezeichnet"
+          }
+        }
+      }
+    },
+    "Letter not recognized" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchstabe nicht erkannt"
+          }
+        }
+      }
+    },
+    "Letter not recognized: closest %@ at %lld %%, needs 78 %%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchstabe nicht erkannt: am ähnlichsten %@ mit %lld %%, nötig sind 78 %%"
+          }
+        }
+      }
+    },
+    "Letters" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchstaben"
+          }
+        }
+      }
+    },
+    "Level" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wert"
+          }
+        }
+      }
+    },
+    "Levels" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werte"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leicht"
+          }
+        }
+      }
+    },
+    "long" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lang"
+          }
+        }
+      }
+    },
+    "long press" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "langes Drücken"
+          }
+        }
+      }
+    },
+    "Long press" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langes Drücken"
+          }
+        }
+      }
+    },
+    "Long press %.0f ms" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langes Drücken %.0f ms"
+          }
+        }
+      }
+    },
+    "Long press (-)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langes Drücken (-)"
+          }
+        }
+      }
+    },
+    "Long press: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langes Drücken: %@"
+          }
+        }
+      }
+    },
+    "Longest pause between the two taps in a corner that also has a single tap. A corner with only a double tap waits up to a second." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Längste Pause zwischen den beiden Tipps in einer Ecke, die auch ein einzelnes Tippen hat. Eine Ecke nur mit Doppeltippen wartet bis zu einer Sekunde."
+          }
+        }
+      }
+    },
+    "Made a layout others could use?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Layout gemacht, das andere nutzen könnten?"
+          }
+        }
+      }
+    },
+    "Made by the tapboard community." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemacht von der tapboard-Community."
+          }
+        }
+      }
+    },
+    "Magic Trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic Trackpad"
+          }
+        }
+      }
+    },
+    "Magic Trackpad %llu" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic Trackpad %llu"
+          }
+        }
+      }
+    },
+    "Make it yours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mach es zu deinem"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittel"
+          }
+        }
+      }
+    },
+    "MIDI" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIDI"
+          }
+        }
+      }
+    },
+    "MIDI & Scripts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIDI & Skripte"
+          }
+        }
+      }
+    },
+    "MIDI CC %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIDI CC %lld"
+          }
+        }
+      }
+    },
+    "MIDI CC %lld → %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIDI CC %lld → %lld"
+          }
+        }
+      }
+    },
+    "MIDI controller" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIDI-Controller"
+          }
+        }
+      }
+    },
+    "Minimize" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Dock ablegen"
+          }
+        }
+      }
+    },
+    "Mission Control" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mission Control"
+          }
+        }
+      }
+    },
+    "Mixer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mixer"
+          }
+        }
+      }
+    },
+    "Move the page left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite nach links verschieben"
+          }
+        }
+      }
+    },
+    "Move the page right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite nach rechts verschieben"
+          }
+        }
+      }
+    },
+    "Move the tap to a double tap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen auf Doppeltippen verlegen"
+          }
+        }
+      }
+    },
+    "Move to Trash" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Papierkorb legen"
+          }
+        }
+      }
+    },
+    "Move to Trash…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Papierkorb legen…"
+          }
+        }
+      }
+    },
+    "Move “%@” to the Trash?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ in den Papierkorb legen?"
+          }
+        }
+      }
+    },
+    "Music apps list “tapboard” as a MIDI input. Edges, faders and XY pads send control changes as soon as a finger touches them, so MIDI learn works: start learning in the app, then touch the zone or send a test sweep here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musik-Apps führen „tapboard“ als MIDI-Eingang. Ränder, Fader und XY-Pads senden Control Changes, sobald ein Finger sie berührt, daher funktioniert MIDI Learn: Starte das Lernen in der App, dann berühre die Zone oder sende hier einen Test-Sweep."
+          }
+        }
+      }
+    },
+    "Mute" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton aus"
+          }
+        }
+      }
+    },
+    "Muted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stumm"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Needs “Device Control and Data Access”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benötigt „Device Control and Data Access“"
+          }
+        }
+      }
+    },
+    "New Profile for All Apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Profil für alle Apps"
+          }
+        }
+      }
+    },
+    "New Profile for an App" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Profil für eine App"
+          }
+        }
+      }
+    },
+    "New Profile for an App…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Profil für eine App…"
+          }
+        }
+      }
+    },
+    "New profile, presets, import" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Profil, Presets, Import"
+          }
+        }
+      }
+    },
+    "New rhythm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Rhythmus"
+          }
+        }
+      }
+    },
+    "New rhythm, e.g. ..-" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Rhythmus, z. B. ..-"
+          }
+        }
+      }
+    },
+    "New Tab" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Tab"
+          }
+        }
+      }
+    },
+    "Next Tab" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächster Tab"
+          }
+        }
+      }
+    },
+    "Next track" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächster Titel"
+          }
+        }
+      }
+    },
+    "Next: %@ – slide along it (%@)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Nächstes: %@ – entlang schieben (%@)."
+          }
+        }
+      }
+    },
+    "Next: the corner %@ – %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Nächstes: %@ – %@."
+          }
+        }
+      }
+    },
+    "no app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keine App"
+          }
+        }
+      }
+    },
+    "No app (for extends:)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine App (für extends:)"
+          }
+        }
+      }
+    },
+    "No letter recognized" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Buchstabe erkannt"
+          }
+        }
+      }
+    },
+    "No letters yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Buchstaben."
+          }
+        }
+      }
+    },
+    "No profile for %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Profil für %@"
+          }
+        }
+      }
+    },
+    "No shortcuts found" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Kurzbefehle gefunden"
+          }
+        }
+      }
+    },
+    "No trackpad is a control desk yet. Connect a Magic Trackpad and choose Roles → Control Desk; until then, these pages are a plan." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch ist kein Trackpad ein Steuerpult. Schließ ein Magic Trackpad an und wähle Rollen → Steuerpult; bis dahin sind diese Seiten ein Plan."
+          }
+        }
+      }
+    },
+    "No trackpad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Trackpad."
+          }
+        }
+      }
+    },
+    "No windows" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Fenster"
+          }
+        }
+      }
+    },
+    "None of its own; the letters below come from %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine eigenen; die Buchstaben unten kommen von %@."
+          }
+        }
+      }
+    },
+    "Not in use: no edge scrubs through the clipboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verwendet: Kein Rand blättert durch die Zwischenablage"
+          }
+        }
+      }
+    },
+    "Not set" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht festgelegt"
+          }
+        }
+      }
+    },
+    "Not what you meant?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht, was du wolltest?"
+          }
+        }
+      }
+    },
+    "Nothing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts"
+          }
+        }
+      }
+    },
+    "Nothing logged yet. Scripts write here with tapboard.log(); errors and runs stopped after 0.5 s show up too." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts protokolliert. Skripte schreiben hier mit tapboard.log(); Fehler und nach 0,5 s gestoppte Läufe erscheinen auch hier."
+          }
+        }
+      }
+    },
+    "Nothing matches “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts passt zu „%@“."
+          }
+        }
+      }
+    },
+    "Nothing new to import." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts Neues zu importieren."
+          }
+        }
+      }
+    },
+    "Nothing yet. Use an edge or a corner: what tapboard does, and what it ignores, shows up here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts. Benutze einen Rand oder eine Ecke: Was tapboard tut und was es ignoriert, erscheint hier."
+          }
+        }
+      }
+    },
+    "Numpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        }
+      }
+    },
+    "Off while %@ is in front" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus, während %@ im Vordergrund ist"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An"
+          }
+        }
+      }
+    },
+    "On screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem Bildschirm"
+          }
+        }
+      }
+    },
+    "On This Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Mac"
+          }
+        }
+      }
+    },
+    "On · %lld trackpads" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An · %lld Trackpads"
+          }
+        }
+      }
+    },
+    "On · 1 trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An · 1 Trackpad"
+          }
+        }
+      }
+    },
+    "On: this profile leaves the corner to %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An: Dieses Profil überlässt die Ecke %@."
+          }
+        }
+      }
+    },
+    "One action per swipe. Without its own distance it uses the one in Settings → Tuning." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Aktion pro Wischen. Ohne eigene Distanz gilt die aus Einstellungen → Feinabstimmung."
+          }
+        }
+      }
+    },
+    "One permission: Device Control and Data Access" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Berechtigung: Device Control and Data Access"
+          }
+        }
+      }
+    },
+    "Only for an edge set to scrub through the clipboard. The history stays in memory: quitting tapboard forgets it, and items that password managers mark as secret are never kept." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur für einen Rand, der durch die Zwischenablage blättert. Der Verlauf bleibt im Speicher: Beim Beenden von tapboard geht er verloren, und Einträge, die Passwortmanager als geheim markieren, werden nie behalten."
+          }
+        }
+      }
+    },
+    "Open %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ öffnen"
+          }
+        }
+      }
+    },
+    "Open a URL…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL öffnen…"
+          }
+        }
+      }
+    },
+    "Open at login" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei Anmeldung öffnen"
+          }
+        }
+      }
+    },
+    "Open Login Items…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldeobjekte öffnen…"
+          }
+        }
+      }
+    },
+    "Open System Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Open tapboard at login" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard bei Anmeldung öffnen"
+          }
+        }
+      }
+    },
+    "Open tapboard…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard öffnen…"
+          }
+        }
+      }
+    },
+    "Opens" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet"
+          }
+        }
+      }
+    },
+    "or type cmd+shift+4" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oder tippe cmd+shift+4"
+          }
+        }
+      }
+    },
+    "Other Apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Apps"
+          }
+        }
+      }
+    },
+    "Other App…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere App…"
+          }
+        }
+      }
+    },
+    "Output" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgabe"
+          }
+        }
+      }
+    },
+    "Own swipe distance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Wischdistanz"
+          }
+        }
+      }
+    },
+    "Page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite"
+          }
+        }
+      }
+    },
+    "Page %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite %lld"
+          }
+        }
+      }
+    },
+    "Page Down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite nach unten"
+          }
+        }
+      }
+    },
+    "Page Up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite nach oben"
+          }
+        }
+      }
+    },
+    "Palm ignored" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handballen ignoriert"
+          }
+        }
+      }
+    },
+    "Paste" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einsetzen"
+          }
+        }
+      }
+    },
+    "Pasted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingesetzt"
+          }
+        }
+      }
+    },
+    "Pause 1 h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Std. pausieren"
+          }
+        }
+      }
+    },
+    "Pause and resume" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausieren und fortsetzen"
+          }
+        }
+      }
+    },
+    "Pause for 1 Hour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Stunde pausieren"
+          }
+        }
+      }
+    },
+    "Pause for 15 Minutes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 Minuten pausieren"
+          }
+        }
+      }
+    },
+    "Pause for an hour; right-click for other durations" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Stunde pausieren; Rechtsklick für andere Dauern"
+          }
+        }
+      }
+    },
+    "Pause Until Tomorrow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis morgen pausieren"
+          }
+        }
+      }
+    },
+    "Paused until %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert bis %@"
+          }
+        }
+      }
+    },
+    "Permission granted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechtigung erteilt"
+          }
+        }
+      }
+    },
+    "Place" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platzieren"
+          }
+        }
+      }
+    },
+    "Play / Pause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabe / Pause"
+          }
+        }
+      }
+    },
+    "Play/Pause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabe/Pause"
+          }
+        }
+      }
+    },
+    "Preset" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset"
+          }
+        }
+      }
+    },
+    "Preset + your changes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset + deine Änderungen"
+          }
+        }
+      }
+    },
+    "Preset changed a zone of yours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset hat eine deiner Zonen geändert"
+          }
+        }
+      }
+    },
+    "Preset now: %@ (was %@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset jetzt: %@ (vorher %@)"
+          }
+        }
+      }
+    },
+    "Preset “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset „%@“"
+          }
+        }
+      }
+    },
+    "Preset “%@” (switched off)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset „%@“ (ausgeschaltet)"
+          }
+        }
+      }
+    },
+    "Preset, held at a version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset, auf einer Version festgehalten"
+          }
+        }
+      }
+    },
+    "Preset: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset: %@"
+          }
+        }
+      }
+    },
+    "Presets" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presets"
+          }
+        }
+      }
+    },
+    "Presets come from the community. This one runs the following when you use its zones; add it only if you trust what it does." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presets kommen aus der Community. Dieses führt Folgendes aus, wenn du seine Zonen benutzt; füge es nur hinzu, wenn du dem vertraust, was es tut."
+          }
+        }
+      }
+    },
+    "Press keys…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasten drücken…"
+          }
+        }
+      }
+    },
+    "Previous / next track" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorheriger / nächster Titel"
+          }
+        }
+      }
+    },
+    "Previous Tab" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorheriger Tab"
+          }
+        }
+      }
+    },
+    "Previous track" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorheriger Titel"
+          }
+        }
+      }
+    },
+    "Profile: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil: %@"
+          }
+        }
+      }
+    },
+    "Profile: Default" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil: Standard"
+          }
+        }
+      }
+    },
+    "Profiles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile"
+          }
+        }
+      }
+    },
+    "Profiles change the zones for one app. The app window has presets for many apps, made by the tapboard community." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile ändern die Zonen für eine App. Das App-Fenster hat Presets für viele Apps, gemacht von der tapboard-Community."
+          }
+        }
+      }
+    },
+    "Profiles change zones for one app, or for all apps." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile ändern Zonen für eine App oder für alle Apps."
+          }
+        }
+      }
+    },
+    "Profiles folder: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilordner: %@"
+          }
+        }
+      }
+    },
+    "Profiles, apps, actions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile, Apps, Aktionen"
+          }
+        }
+      }
+    },
+    "Quit App" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App beenden"
+          }
+        }
+      }
+    },
+    "Quit tapboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard beenden"
+          }
+        }
+      }
+    },
+    "Read Every Control" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Steuerungen auslesen"
+          }
+        }
+      }
+    },
+    "Recent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt verwendet"
+          }
+        }
+      }
+    },
+    "Record" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufnehmen"
+          }
+        }
+      }
+    },
+    "Redo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederholen"
+          }
+        }
+      }
+    },
+    "Reload" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu laden"
+          }
+        }
+      }
+    },
+    "Remove Shortcut" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehl entfernen"
+          }
+        }
+      }
+    },
+    "Remove the action" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktion entfernen"
+          }
+        }
+      }
+    },
+    "Remove This Control" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Steuerelement entfernen"
+          }
+        }
+      }
+    },
+    "Remove this page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Seite entfernen"
+          }
+        }
+      }
+    },
+    "Remove: back to the numpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen: zurück zum Ziffernblock"
+          }
+        }
+      }
+    },
+    "Remove: use the standard layout's pages" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen: die Seiten des Standard-Layouts verwenden"
+          }
+        }
+      }
+    },
+    "Reopen Closed Tab" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschlossenen Tab wieder öffnen"
+          }
+        }
+      }
+    },
+    "Resting while %@ is in front" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruht, während %@ im Vordergrund ist"
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restore Default Layout…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard-Layout wiederherstellen…"
+          }
+        }
+      }
+    },
+    "Restore Defaults" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardwerte wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restore the default layout?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard-Layout wiederherstellen?"
+          }
+        }
+      }
+    },
+    "Resume" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsetzen"
+          }
+        }
+      }
+    },
+    "Return" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeilenschalter"
+          }
+        }
+      }
+    },
+    "Rhythms" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rhythmen"
+          }
+        }
+      }
+    },
+    "Rhythms count every tap in the corner; a pause of 400 ms ends one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rhythmen zählen jedes Tippen in der Ecke; eine Pause von 400 ms beendet einen."
+          }
+        }
+      }
+    },
+    "Right edge" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechter Rand"
+          }
+        }
+      }
+    },
+    "Roles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rollen"
+          }
+        }
+      }
+    },
+    "Row %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld"
+          }
+        }
+      }
+    },
+    "Running apps:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufende Apps:"
+          }
+        }
+      }
+    },
+    "Runs code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Führt Code aus"
+          }
+        }
+      }
+    },
+    "Runs with /bin/zsh -c, without a terminal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft mit /bin/zsh -c, ohne Terminal."
+          }
+        }
+      }
+    },
+    "Runs with osascript; apps may ask for permission the first time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft mit osascript; Apps fragen beim ersten Mal eventuell nach einer Berechtigung."
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        }
+      }
+    },
+    "Save without the comments?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne die Kommentare sichern?"
+          }
+        }
+      }
+    },
+    "Screenshot of an Area" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmfoto eines Bereichs"
+          }
+        }
+      }
+    },
+    "Screenshot Tools" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmfoto-Werkzeuge"
+          }
+        }
+      }
+    },
+    "Script" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skript"
+          }
+        }
+      }
+    },
+    "Script file: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skriptdatei: %@"
+          }
+        }
+      }
+    },
+    "Script log" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skriptprotokoll"
+          }
+        }
+      }
+    },
+    "Scripts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skripte"
+          }
+        }
+      }
+    },
+    "Scrub through" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durchblättern"
+          }
+        }
+      }
+    },
+    "Scrub through history" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf durchblättern"
+          }
+        }
+      }
+    },
+    "Search actions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktionen suchen"
+          }
+        }
+      }
+    },
+    "Search apps, presets and actions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps, Presets und Aktionen suchen"
+          }
+        }
+      }
+    },
+    "Second trackpad: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweites Trackpad: %@"
+          }
+        }
+      }
+    },
+    "Select All" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles auswählen"
+          }
+        }
+      }
+    },
+    "Send Test Sweep" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test-Sweep senden"
+          }
+        }
+      }
+    },
+    "Sends 0–127 across the slider travel from the virtual MIDI source “tapboard”. For MIDI learn, start learning in the app, then click Send Test Sweep or touch the edge." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet 0–127 über den Schiebeweg aus der virtuellen MIDI-Quelle „tapboard“. Für MIDI Learn starte das Lernen in der App, dann klicke auf „Test-Sweep senden“ oder berühre den Rand."
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen…"
+          }
+        }
+      }
+    },
+    "Share it as a preset on GitHub" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teile es als Preset auf GitHub"
+          }
+        }
+      }
+    },
+    "Shell command" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shell-Befehl"
+          }
+        }
+      }
+    },
+    "Shell Command…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shell-Befehl…"
+          }
+        }
+      }
+    },
+    "Shortcut" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehl"
+          }
+        }
+      }
+    },
+    "Shortcut name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name des Kurzbefehls"
+          }
+        }
+      }
+    },
+    "Shortcuts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehle"
+          }
+        }
+      }
+    },
+    "Show" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzeigen"
+          }
+        }
+      }
+    },
+    "Show a message" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachricht anzeigen"
+          }
+        }
+      }
+    },
+    "Show Desktop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreibtisch anzeigen"
+          }
+        }
+      }
+    },
+    "Show Details" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details anzeigen"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Finder anzeigen"
+          }
+        }
+      }
+    },
+    "Show Layout" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout anzeigen"
+          }
+        }
+      }
+    },
+    "Show the layout while touching a dedicated trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout anzeigen, während ein dediziertes Trackpad berührt wird"
+          }
+        }
+      }
+    },
+    "Show the level while a slider moves" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wert anzeigen, während sich ein Schieberegler bewegt"
+          }
+        }
+      }
+    },
+    "Show this zone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Zone zeigen"
+          }
+        }
+      }
+    },
+    "Show touches that were let go" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freigegebene Berührungen anzeigen"
+          }
+        }
+      }
+    },
+    "Slide along an edge to change a setting and feel every step; tap a corner to run an action. Everything else works as before: a touch only counts if it starts right at the edge." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schieb entlang eines Rands, um eine Einstellung zu ändern, und spür jeden Schritt; tippe auf eine Ecke, um eine Aktion auszuführen. Alles andere funktioniert wie bisher: Eine Berührung zählt nur, wenn sie direkt am Rand beginnt."
+          }
+        }
+      }
+    },
+    "Slide down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach unten schieben"
+          }
+        }
+      }
+    },
+    "Slide left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach links schieben"
+          }
+        }
+      }
+    },
+    "Slide right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach rechts schieben"
+          }
+        }
+      }
+    },
+    "Slide to choose, lift to paste or to raise the window. The clipboard history stays in memory and skips passwords; its length and Clear History are in Settings → General." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schieben zum Wählen, loslassen zum Einsetzen oder um das Fenster nach vorn zu holen. Der Verlauf der Zwischenablage bleibt im Speicher und überspringt Passwörter; seine Länge und „Verlauf löschen“ findest du unter Einstellungen → Allgemein."
+          }
+        }
+      }
+    },
+    "Slide up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach oben schieben"
+          }
+        }
+      }
+    },
+    "Slider travel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schiebeweg"
+          }
+        }
+      }
+    },
+    "Slider: system level" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schieberegler: Systemwert"
+          }
+        }
+      }
+    },
+    "Sound on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton an"
+          }
+        }
+      }
+    },
+    "Space" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leertaste"
+          }
+        }
+      }
+    },
+    "Space Left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Space nach links"
+          }
+        }
+      }
+    },
+    "Space Right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Space nach rechts"
+          }
+        }
+      }
+    },
+    "Spotlight" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spotlight"
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        }
+      }
+    },
+    "Start from the Numpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit dem Ziffernblock beginnen"
+          }
+        }
+      }
+    },
+    "Start Screen Saver" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmschoner starten"
+          }
+        }
+      }
+    },
+    "Start Using tapboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard verwenden"
+          }
+        }
+      }
+    },
+    "Start with a Mixer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit einem Mixer beginnen"
+          }
+        }
+      }
+    },
+    "Start with an Empty Page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit einer leeren Seite beginnen"
+          }
+        }
+      }
+    },
+    "Starts from the current level, 16 steps with a tick each. Brightness follows the display under the pointer, external ones through DDC." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginnt beim aktuellen Wert, 16 Schritte mit je einem Tick. Die Helligkeit folgt dem Bildschirm unter dem Zeiger, externe über DDC."
+          }
+        }
+      }
+    },
+    "Steps: %@ ↔ %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritte: %@ ↔ %@"
+          }
+        }
+      }
+    },
+    "Steps: an action per detent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritte: eine Aktion pro Raststufe"
+          }
+        }
+      }
+    },
+    "Strength" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stärke"
+          }
+        }
+      }
+    },
+    "Strong" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stark"
+          }
+        }
+      }
+    },
+    "Suggested for this app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfohlen für diese App"
+          }
+        }
+      }
+    },
+    "Swipe distance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wischdistanz"
+          }
+        }
+      }
+    },
+    "swipe too short" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wischen zu kurz"
+          }
+        }
+      }
+    },
+    "Swipe: %@ / %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wischen: %@ / %@"
+          }
+        }
+      }
+    },
+    "Swipe: %@ ↔ %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wischen: %@ ↔ %@"
+          }
+        }
+      }
+    },
+    "Swipe: an action per swipe" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wischen: eine Aktion pro Wischen"
+          }
+        }
+      }
+    },
+    "Switch App" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App wechseln"
+          }
+        }
+      }
+    },
+    "Switch It On" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einschalten"
+          }
+        }
+      }
+    },
+    "Switch Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausschalten"
+          }
+        }
+      }
+    },
+    "Switch on tapboard there; this window notices on its own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte tapboard dort ein; dieses Fenster merkt es von selbst."
+          }
+        }
+      }
+    },
+    "Switch Preset Off…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset ausschalten…"
+          }
+        }
+      }
+    },
+    "Switch “%@” off?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ ausschalten?"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        }
+      }
+    },
+    "tap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen"
+          }
+        }
+      }
+    },
+    "Tap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen"
+          }
+        }
+      }
+    },
+    "Tap (.)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen (.)"
+          }
+        }
+      }
+    },
+    "Tap: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen: %@"
+          }
+        }
+      }
+    },
+    "tapboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard"
+          }
+        }
+      }
+    },
+    "tapboard %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard %@"
+          }
+        }
+      }
+    },
+    "tapboard is off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard ist aus"
+          }
+        }
+      }
+    },
+    "tapboard is off in %@ (Settings → General → Excluded apps)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard ist in %@ aus (Einstellungen → Allgemein → Ausgeschlossene Apps)."
+          }
+        }
+      }
+    },
+    "tapboard is on · %lld trackpads" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard ist an · %lld Trackpads"
+          }
+        }
+      }
+    },
+    "tapboard is on · 1 trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard ist an · 1 Trackpad"
+          }
+        }
+      }
+    },
+    "tapboard lives in the menu bar: click its icon for the layout in use and pause; “Open tapboard…” shows every edge, corner and profile." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard wohnt in der Menüleiste: Klicke auf das Symbol für das aktive Layout und zum Pausieren; „tapboard öffnen…“ zeigt jeden Rand, jede Ecke und jedes Profil."
+          }
+        }
+      }
+    },
+    "tapboard needs a permission" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard braucht eine Berechtigung"
+          }
+        }
+      }
+    },
+    "tapboard Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard-Einstellungen"
+          }
+        }
+      }
+    },
+    "tapboard.run, key, hud, haptic, log, level, setLevel, midi, app, profile, zone, state. A run stops after 0.5 s; log() and errors appear in Settings → MIDI & Scripts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tapboard.run, key, hud, haptic, log, level, setLevel, midi, app, profile, zone, state. Ein Lauf stoppt nach 0,5 s; log() und Fehler erscheinen unter Einstellungen → MIDI & Skripte."
+          }
+        }
+      }
+    },
+    "The defaults come from measurements on a MacBook trackpad; the typing guard is a guess so far." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Standardwerte stammen aus Messungen an einem MacBook-Trackpad; der Tippschutz ist bisher geschätzt."
+          }
+        }
+      }
+    },
+    "The drawing shows how each letter is drawn: start at the dot. If “Press 🌐 key to” in System Settings → Keyboard is set to an action, releasing Fn triggers it as well; set it to “Do Nothing”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zeichnung zeigt, wie jeder Buchstabe gezeichnet wird: Beginne am Punkt. Wenn in Systemeinstellungen → Tastatur für die Taste 🌐 eine Aktion eingestellt ist, löst das Loslassen von Fn sie ebenfalls aus; stell dort „Keine Aktion“ ein."
+          }
+        }
+      }
+    },
+    "The edge does nothing; touches there are normal trackpad use." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Rand tut nichts; Berührungen dort sind normale Trackpad-Nutzung."
+          }
+        }
+      }
+    },
+    "The file goes to the Trash, where you can still get it back. Scripts next to it stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei kommt in den Papierkorb, wo du sie noch zurückholen kannst. Skripte daneben bleiben."
+          }
+        }
+      }
+    },
+    "The preset changed zones you changed too" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Preset hat Zonen geändert, die du auch geändert hast"
+          }
+        }
+      }
+    },
+    "The profile and its scripts go into a new folder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Profil und seine Skripte kommen in einen neuen Ordner."
+          }
+        }
+      }
+    },
+    "The second trackpad is a numpad until you add pages of your own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das zweite Trackpad ist ein Ziffernblock, bis du eigene Seiten hinzufügst."
+          }
+        }
+      }
+    },
+    "the standard layout" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dem Standard-Layout"
+          }
+        }
+      }
+    },
+    "The zones your profile sets stay as they are. The zones it leaves unset come from the preset instead of Standard, and follow its updates." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zonen, die dein Profil setzt, bleiben, wie sie sind. Die Zonen, die es nicht setzt, kommen vom Preset statt von Standard und folgen dessen Updates."
+          }
+        }
+      }
+    },
+    "These apps are installed and have a preset: the edges and corners change while one of them is in front." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Apps sind installiert und haben ein Preset: Die Ränder und Ecken ändern sich, während eine davon im Vordergrund ist."
+          }
+        }
+      }
+    },
+    "this app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "diese App"
+          }
+        }
+      }
+    },
+    "This build doesn’t update itself: it is a development build." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Build aktualisiert sich nicht selbst: Es ist ein Entwicklungs-Build."
+          }
+        }
+      }
+    },
+    "This profile leaves the edge to the standard layout." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Profil überlässt den Rand dem Standard-Layout."
+          }
+        }
+      }
+    },
+    "This profile uses the second trackpad's pages from the standard layout." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Profil verwendet die Seiten des zweiten Trackpads aus dem Standard-Layout."
+          }
+        }
+      }
+    },
+    "Timing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timing"
+          }
+        }
+      }
+    },
+    "To slide, move along the edge first; a move towards the middle is a pointer move. Wider edges catch slides that start further in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Schieben beweg dich zuerst am Rand entlang; eine Bewegung zur Mitte ist eine Zeigerbewegung. Breitere Ränder erfassen Schiebebewegungen, die weiter innen beginnen."
+          }
+        }
+      }
+    },
+    "Toggle Dark Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dunkelmodus umschalten"
+          }
+        }
+      }
+    },
+    "Top edge" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oberer Rand"
+          }
+        }
+      }
+    },
+    "Top left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecke oben links"
+          }
+        }
+      }
+    },
+    "Top right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecke oben rechts"
+          }
+        }
+      }
+    },
+    "Touch ignored: a key was pressed %.0f ms before" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berührung ignoriert: %.0f ms vorher wurde eine Taste gedrückt"
+          }
+        }
+      }
+    },
+    "Trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad"
+          }
+        }
+      }
+    },
+    "Trackpad %llu" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad %llu"
+          }
+        }
+      }
+    },
+    "Try it" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausprobieren"
+          }
+        }
+      }
+    },
+    "Try: runs the action once" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausprobieren: führt die Aktion einmal aus"
+          }
+        }
+      }
+    },
+    "Tuning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feinabstimmung"
+          }
+        }
+      }
+    },
+    "Two separate taps counted as a double tap. A shorter double-tap window keeps them apart." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei getrennte Tipps wurden als Doppeltippen gezählt. Ein kürzeres Doppeltipp-Fenster hält sie auseinander."
+          }
+        }
+      }
+    },
+    "Typing guard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippschutz"
+          }
+        }
+      }
+    },
+    "Typing guard %.0f ms" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippschutz %.0f ms"
+          }
+        }
+      }
+    },
+    "Typing guard off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippschutz aus"
+          }
+        }
+      }
+    },
+    "unavailable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widerrufen"
+          }
+        }
+      }
+    },
+    "Undo / Redo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widerrufen / Wiederholen"
+          }
+        }
+      }
+    },
+    "Unreadable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht lesbar"
+          }
+        }
+      }
+    },
+    "Untitled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Titel"
+          }
+        }
+      }
+    },
+    "Update" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
+          }
+        }
+      }
+    },
+    "Update to the Newest" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf das Neueste aktualisieren"
+          }
+        }
+      }
+    },
+    "Updated %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisiert %@"
+          }
+        }
+      }
+    },
+    "Updates" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates"
+          }
+        }
+      }
+    },
+    "Use %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ verwenden"
+          }
+        }
+      }
+    },
+    "Use a Magic Trackpad for edges and corners, or as a control desk that never moves the pointer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Magic Trackpad für Ränder und Ecken nutzen oder als Steuerpult, das den Zeiger nie bewegt"
+          }
+        }
+      }
+    },
+    "Use Standard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard verwenden"
+          }
+        }
+      }
+    },
+    "Use the Default Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardordner verwenden"
+          }
+        }
+      }
+    },
+    "Use the Preset’s" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset übernehmen"
+          }
+        }
+      }
+    },
+    "Used in every app. A profile changes single zones on top of it, for one app or for all." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gilt in jeder App. Ein Profil ändert einzelne Zonen darüber, für eine App oder für alle."
+          }
+        }
+      }
+    },
+    "View on GitHub" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf GitHub ansehen"
+          }
+        }
+      }
+    },
+    "Virtual source" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtuelle Quelle"
+          }
+        }
+      }
+    },
+    "Volume" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautstärke"
+          }
+        }
+      }
+    },
+    "Volume down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautstärke verringern"
+          }
+        }
+      }
+    },
+    "Volume on the right edge, brightness on the left, keyboard light at the top, track swipes at the bottom, mute and play/pause in two corners. Profiles stay as they are." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautstärke am rechten Rand, Helligkeit am linken, Tastaturbeleuchtung oben, Titel wischen unten, Ton aus und Wiedergabe/Pause in zwei Ecken. Profile bleiben, wie sie sind."
+          }
+        }
+      }
+    },
+    "Volume up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautstärke erhöhen"
+          }
+        }
+      }
+    },
+    "Volume up / down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautstärke lauter / leiser"
+          }
+        }
+      }
+    },
+    "Volume, brightness (built-in and DDC), keyboard light, the time since the last key press and the script time limit. Useful in a bug report." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautstärke, Helligkeit (eingebaut und DDC), Tastaturbeleuchtung, die Zeit seit dem letzten Tastendruck und das Zeitlimit für Skripte. Nützlich für einen Fehlerbericht."
+          }
+        }
+      }
+    },
+    "Waiting for the permission “Device Control and Data Access”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warte auf die Berechtigung „Device Control and Data Access“."
+          }
+        }
+      }
+    },
+    "Welcome & Practice…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen & Üben…"
+          }
+        }
+      }
+    },
+    "Welcome to tapboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei tapboard"
+          }
+        }
+      }
+    },
+    "What it changes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was es ändert"
+          }
+        }
+      }
+    },
+    "When tapboard starts it fetches the preset catalog from the tapboard repository on GitHub, so new and fixed presets arrive without an update. Only the catalog is downloaded; nothing about you or your profiles is sent. Off: the presets that came with this version." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn tapboard startet, lädt es den Preset-Katalog aus dem tapboard-Repository auf GitHub, sodass neue und korrigierte Presets ohne Update ankommen. Nur der Katalog wird geladen; nichts über dich oder deine Profile wird gesendet. Aus: die Presets, die mit dieser Version kamen."
+          }
+        }
+      }
+    },
+    "While one of these apps is in front, edges, corners and letters do nothing and the trackpad works as usual. A dedicated trackpad keeps working." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während eine dieser Apps im Vordergrund ist, tun Ränder, Ecken und Buchstaben nichts, und das Trackpad funktioniert wie gewohnt. Ein dediziertes Trackpad funktioniert weiter."
+          }
+        }
+      }
+    },
+    "Wider edges and corners and longer timings for taps and long presses are in Tuning." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breitere Ränder und Ecken sowie längere Zeiten für Tippen und langes Drücken findest du unter Feinabstimmung."
+          }
+        }
+      }
+    },
+    "Window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenster"
+          }
+        }
+      }
+    },
+    "Windows" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenster"
+          }
+        }
+      }
+    },
+    "Windows of the app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenster der App"
+          }
+        }
+      }
+    },
+    "Windows of the frontmost app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenster der App im Vordergrund"
+          }
+        }
+      }
+    },
+    "With rhythms, a tap is “.”, a double tap “..” and a long press “-”; holding a key is not available." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei Rhythmen ist ein Tippen „.“, ein Doppeltippen „..“ und ein langes Drücken „-“; eine Taste halten ist nicht verfügbar."
+          }
+        }
+      }
+    },
+    "Works in every app: pauses tapboard for an hour, or resumes it. Use a combination with ⌘, ⌥ or ⌃ that no app needs. Which trackpad is a control desk is set in the app window, above the trackpad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktioniert in jeder App: pausiert tapboard für eine Stunde oder setzt es fort. Verwende eine Kombination mit ⌘, ⌥ oder ⌃, die keine App braucht. Welches Trackpad ein Steuerpult ist, legst du im App-Fenster über dem Trackpad fest."
+          }
+        }
+      }
+    },
+    "XY Pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XY-Pad"
+          }
+        }
+      }
+    },
+    "XY pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XY-Pad"
+          }
+        }
+      }
+    },
+    "You have your own profile for this app: keep its zones and take the rest from the preset" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast ein eigenes Profil für diese App: Behalte seine Zonen und nimm den Rest vom Preset"
+          }
+        }
+      }
+    },
+    "You meant this touch: the typing guard was too long for you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast diese Berührung gemeint: Der Tippschutz war für dich zu lang."
+          }
+        }
+      }
+    },
+    "Your profile “%@” stays; its unset zones then come from Standard instead of the preset." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Profil „%@“ bleibt; seine nicht gesetzten Zonen kommen dann von Standard statt vom Preset."
+          }
+        }
+      }
+    },
+    "Your trackpad, as a control surface" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Trackpad als Bedienoberfläche"
+          }
+        }
+      }
+    },
+    "Yours: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deins: %@"
+          }
+        }
+      }
+    },
+    "Zones" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonen"
+          }
+        }
+      }
+    },
+    "Zones this profile doesn't set come from there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonen, die dieses Profil nicht setzt, kommen von dort."
+          }
+        }
+      }
+    },
+    "Zoom In" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergrößern"
+          }
+        }
+      }
+    },
+    "Zoom in / out" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergrößern / Verkleinern"
+          }
+        }
+      }
+    },
+    "Zoom Out" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkleinern"
+          }
+        }
+      }
+    },
+    "zsh: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zsh: %@"
+          }
+        }
+      }
+    },
+    "–" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "–"
+          }
+        }
+      }
+    },
+    "“%@” has comments. The app writes the profile anew and they are lost; the zones stay the same." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ hat Kommentare. Die App schreibt das Profil neu, und sie gehen verloren; die Zonen bleiben gleich."
+          }
+        }
+      }
+    },
+    "“%@” runs code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ führt Code aus"
+          }
+        }
+      }
+    },
+    "“.” is a short tap (up to 350 ms), “-” a long one (up to 800 ms); a pause of 400 ms ends the rhythm. Up to 8 taps." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„.“ ist ein kurzes Tippen (bis 350 ms), „-“ ein langes (bis 800 ms); eine Pause von 400 ms beendet den Rhythmus. Bis zu 8 Tipps."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

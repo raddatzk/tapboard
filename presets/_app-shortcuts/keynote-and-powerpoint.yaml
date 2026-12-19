@@ -1,0 +1,7 @@
+# Keynote and PowerPoint: presenting, offered first in the action library.
+apps: [com.apple.iWork.Keynote, com.microsoft.Powerpoint]
+shortcuts:
+  - { name: { en: "Next slide", de: "Nächste Folie" }, key: right }
+  - { name: { en: "Previous slide", de: "Vorherige Folie" }, key: left }
+  - { name: { en: "Black screen", de: "Schwarzer Bildschirm" }, key: b }
+  - { name: { en: "Play slideshow", de: "Präsentation abspielen" }, key: "alt+cmd+p" }

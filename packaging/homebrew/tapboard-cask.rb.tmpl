@@ -1,0 +1,35 @@
+# Homebrew cask for tapboard.app. Generated from packaging/homebrew/tapboard-cask.rb.tmpl by
+# scripts/release-app.sh; it goes to Casks/tapboard.rb in the tap (github.com/raddatzk/homebrew-tap).
+# Install: brew install --cask raddatzk/tap/tapboard
+cask "tapboard" do
+  version "{{VERSION}}"
+  sha256 "{{SHA256}}"
+
+  url "{{HOMEPAGE}}/releases/download/v#{version}/tapboard-#{version}.zip"
+  name "tapboard"
+  desc "Menu bar app that turns the trackpad into a control surface"
+  homepage "{{HOMEPAGE}}"
+
+  # The app updates itself with Sparkle; `brew upgrade` leaves it alone unless --greedy.
+  auto_updates true
+  # arm64 only, like the release build. The app itself requires macOS 27 (LSMinimumSystemVersion).
+  depends_on arch: :arm64
+
+  app "tapboard.app"
+
+  # brew runs uninstall on upgrades too; quit the app so the new bundle is not replaced underneath it.
+  uninstall quit: "me.raddatz.tapboard"
+
+  zap trash: [
+    "~/Library/Application Support/tapboard",
+    "~/Library/Caches/me.raddatz.tapboard",
+    "~/Library/HTTPStorages/me.raddatz.tapboard",
+    "~/Library/Preferences/me.raddatz.tapboard.plist",
+  ]
+
+  caveats <<~EOS
+    tapboard runs in the menu bar (no Dock icon). On first start it asks for
+    "Device Control and Data Access" (System Settings → Privacy & Security), which
+    it needs to read the trackpad and hold the pointer while an edge slides.
+  EOS
+end
