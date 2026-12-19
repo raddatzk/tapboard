@@ -14,7 +14,7 @@ cask "tapboard" do
   auto_updates true
   # arm64 only, like the release build. The app itself requires macOS 26 (LSMinimumSystemVersion).
   depends_on arch: :arm64
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "tapboard.app"
 
