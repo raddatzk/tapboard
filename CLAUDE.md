@@ -33,7 +33,7 @@ Scaffold for v0.1 in place (18 Dec 2026). `TapboardCore` has the touch model, mi
 - `Packages/Tapboard/Sources/tapboard-presets/` – the command behind `make presets` (`write` / `check`).
 - `spike/` – the throwaway spike (`tapspike`), its guided session scripts, `SPIKE.md` and the recorded traces. Not part of the app; keep it as the reference for measurements.
 - `App/Localizable.xcstrings` – the app's texts: English source, German translation. `scripts/strings.py` keeps it in step (`make strings`): the compiler extracts literals from the app target; `String(localized: "…")` in the packages is found by the script (no interpolation there).
-- `scripts/` – `strings.py` (the catalog), `sign-app.sh` (inside-out signing incl. Sparkle, used by `make build`), `make-dmg.sh` (the disk image for downloading by hand), and the release pipeline from the sibling apps: `build-app.sh`, `release-app.sh` (notarize, staple, appcast, cask), `ci-signing.sh`; `.github/workflows/release.yml`, `packaging/homebrew/`. How to release: [docs/RELEASE.md](docs/RELEASE.md).
+- `scripts/` – `strings.py` (the catalog), `sign-app.sh` (inside-out signing incl. Sparkle, used by `make build`), `make-dmg.sh`/`release-dmg.sh` (the disk image for downloading by hand; `attach-dmg.sh` and the Disk image workflow add one to a release that is already out), and the release pipeline from the sibling apps: `build-app.sh`, `release-app.sh` (notarize, staple, appcast, cask), `ci-signing.sh`; `.github/workflows/release.yml`, `packaging/homebrew/`. How to release: [docs/RELEASE.md](docs/RELEASE.md).
 - `Makefile` – `make test`, `make build`, `make run`, `make strings`, `make presets`.
 
 ## Conventions

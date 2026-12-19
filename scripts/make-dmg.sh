@@ -28,7 +28,7 @@ hdiutil create -quiet -volname "$name" -srcfolder "$stage" -fs HFS+ -format ULFO
 
 if [[ -n "$IDENTITY" ]]; then
   ts=(--timestamp)
-  [[ "$IDENTITY" == "-" ]] && ts=()
+  if [[ "$IDENTITY" == "-" ]]; then ts=(); fi
   codesign --force --sign "$IDENTITY" "${ts[@]}" "$DMG"
   codesign --verify --strict "$DMG"
 fi

@@ -105,13 +105,8 @@ spctl -a -t exec "$APP" || die "Gatekeeper does not accept the stapled app"
 sha=$(shasum -a 256 "$ZIP" | cut -d' ' -f1)
 say "$ZIP ($sha)"
 
-# The disk image holds the stapled app, so it works offline even before the image's own ticket.
 say "disk image"
-"$REPO_DIR/scripts/make-dmg.sh" "$APP" "$DMG" "Developer ID Application"
-notarize "$DMG"
-xcrun stapler staple -q "$DMG"
-spctl -a -t open --context context:primary-signature "$DMG" || die "Gatekeeper does not accept the disk image"
-say "$DMG"
+NOTARY_PROFILE="$NOTARY_PROFILE" "$REPO_DIR/scripts/release-dmg.sh" "$APP" "$DMG"
 
 # The update feed: one item for this release, its enclosure the zip on the GitHub release, signed
 # with the EdDSA key. The app reads it from releases/latest/download/appcast.xml (SUFeedURL).

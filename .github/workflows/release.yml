@@ -22,8 +22,8 @@ concurrency:
 
 jobs:
   release:
-    # GitHub's Xcode 27 image: macOS 27 on Apple silicon with the macOS 27 SDK tapboard is built with (target macOS 26) (built
-    # locally with Xcode 27.3). There is no "macos-27" label; macos-26 lacks the SDK.
+    # GitHub's Xcode 27 image: macOS 27 on Apple silicon with the macOS 27 SDK tapboard is built
+    # with (target macOS 26). There is no "macos-27" label; macos-26 lacks the SDK.
     runs-on: xcode-27
     timeout-minutes: 60
     # Holds the secrets; restrict its deployment refs to tags v* (and main for dry runs).
