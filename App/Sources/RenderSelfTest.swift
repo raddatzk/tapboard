@@ -31,8 +31,8 @@ enum RenderSelfTest {
              CGSize(width: 560, height: 400)),
             ("hud-list", AnyView(HUDView(model: hud(HUDContent(symbol: "clock", kind: .list(
                 ["https://example.com", "let x = 1\nlet y = 2", "Meeting notes", "4711", "Short", "Another item", "Seventh", "Eighth"],
-                selected: 2), placement: .edge(.right)))).background(.black)),
-             HUDController.size(for: HUDContent(symbol: "", kind: .list(Array(repeating: "", count: 8), selected: 0), placement: .edge(.right)))),
+                selected: 2, none: String(localized: "Don’t paste")), placement: .edge(.right)))).background(.black)),
+             HUDController.size(for: HUDContent(symbol: "", kind: .list(Array(repeating: "", count: 8), selected: 0, none: ""), placement: .edge(.right)))),
         ]
         renderWindows(engine: engine, mixer: mixer, to: folder)
         for (name, view, size) in views {

@@ -75,13 +75,18 @@ final class EdgeEngine {
     }
 
     /// Scrubbing through the clipboard or the windows: what is listed, and which one is chosen.
+    /// The list starts on "nothing" (`HistoryScrub`), so lifting there pastes or raises nothing.
     private struct HistorySession {
         var source: HistorySource
         var titles: [String]
-        var index = 0
-        var moved = false
+        var scrub = HistoryScrub(count: 0)
         var app: NSRunningApplication?
         var windows: [WindowList.Window] = []
+
+        /// The way out, the first row of the list.
+        var noneTitle: String {
+            source == .clipboard ? String(localized: "Don’t paste") : String(localized: "Don’t switch")
+        }
     }
 
     @ObservationIgnored private let clipboard = ClipboardHistory()
@@ -750,6 +755,7 @@ final class EdgeEngine {
                 showAction(source == .clipboard ? String(localized: "Clipboard history is empty") : String(localized: "No windows"), symbol: "tray", at: .edge(edge))
                 return
             }
+            session.scrub = HistoryScrub(count: session.titles.count)
             gestures[edge] = .history(Stepper(detentMM: source.detentMM), session)
             showHistory(session, on: edge)
         case .off:
@@ -758,23 +764,24 @@ final class EdgeEngine {
     }
 
     private func showHistory(_ session: HistorySession, on edge: Edge) {
-        hud?.show(HUDContent(symbol: "clock.arrow.circlepath", kind: .list(session.titles, selected: session.index),
+        hud?.show(HUDContent(symbol: "clock.arrow.circlepath",
+                             kind: .list(session.titles, selected: session.scrub.position, none: session.noneTitle),
                              placement: .edge(edge)))
     }
 
-    /// The finger lifted: paste the chosen clipboard item or raise the chosen window. Nothing
-    /// happens if the finger never moved past the first one.
+    /// The finger lifted: paste the chosen clipboard item or raise the chosen window. On the first
+    /// row ("Don't paste", "Don't switch") nothing happens: the way out after sliding too far.
     private func finishHistory(_ session: HistorySession, on edge: Edge) {
-        guard session.moved else { return }
+        guard let index = session.scrub.chosen else { return }
         switch session.source {
         case .clipboard:
             guard let paste = KeyCombo("cmd+v") else { return }
-            clipboard.paste(session.index) { down in runner.press(paste, down: down) }
+            clipboard.paste(index) { down in runner.press(paste, down: down) }
             showAction(String(localized: "Pasted"), symbol: "doc.on.clipboard", at: .edge(edge))
         case .windows:
-            guard let app = session.app, session.windows.indices.contains(session.index) else { return }
-            WindowList.raise(session.windows[session.index], of: app)
-            showAction(session.titles[session.index], symbol: "macwindow", at: .edge(edge))
+            guard let app = session.app, session.windows.indices.contains(index) else { return }
+            WindowList.raise(session.windows[index], of: app)
+            showAction(session.titles[index], symbol: "macwindow", at: .edge(edge))
         }
     }
 
@@ -815,14 +822,7 @@ final class EdgeEngine {
         case (.history(var stepper, var session), .history):
             let steps = stepper.move(toAlongMM: along)
             if steps != 0 {
-                let next = min(max(session.index + steps, 0), session.titles.count - 1)
-                if next != session.index {
-                    session.index = next
-                    session.moved = true
-                    haptic(.tick, device: device)
-                } else {
-                    haptic(.endStop, device: device)
-                }
+                haptic(session.scrub.move(by: steps) ? .tick : .endStop, device: device)
                 showHistory(session, on: edge)
             }
             gestures[edge] = .history(stepper, session)

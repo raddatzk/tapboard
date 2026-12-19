@@ -8,8 +8,9 @@ struct HUDContent: Equatable {
     enum Kind: Equatable {
         case level(Double, steps: Int)
         case action(String)
-        /// A list to scrub through (clipboard items, windows), the chosen one highlighted.
-        case list([String], selected: Int)
+        /// A list to scrub through (clipboard items, windows), the chosen row highlighted. With
+        /// `none`, the first row is the way out ("Don't paste") and `selected` counts it.
+        case list([String], selected: Int, none: String? = nil)
     }
 
     /// Where on the screen: next to the edge or in the corner the finger is on.
@@ -106,7 +107,8 @@ final class HUDController {
         case (.level, .edge(.left)), (.level, .edge(.right)): CGSize(width: 62, height: 305)
         case (.level, _): CGSize(width: 305, height: 62)
         case (.action, _): CGSize(width: 230, height: 62)
-        case let (.list(items, _), _): CGSize(width: 380, height: CGFloat(min(items.count, HUDView.visibleRows)) * 30 + 28)
+        case let (.list(items, _, none), _):
+            CGSize(width: 380, height: CGFloat(min(items.count + (none == nil ? 0 : 1), HUDView.visibleRows)) * 30 + 28)
         }
     }
 }
@@ -137,8 +139,8 @@ struct HUDView: View {
                         Image(systemName: content.symbol).font(.system(size: 20, weight: .medium))
                         Text(name).font(.system(size: 15, weight: .semibold))
                     }
-                case let .list(items, selected):
-                    list(items, selected: selected)
+                case let .list(items, selected, none):
+                    list(items, selected: selected, none: none)
                 }
             }
             .foregroundStyle(.white)
@@ -160,14 +162,19 @@ struct HUDView: View {
         return AnyShape(Capsule())
     }
 
-    /// Up to `visibleRows` items around the chosen one; lines folded into one.
-    private func list(_ items: [String], selected: Int) -> some View {
-        let first = max(0, min(selected - Self.visibleRows / 2, items.count - Self.visibleRows))
-        let visible = Array(items.enumerated()).dropFirst(first).prefix(Self.visibleRows)
+    /// Up to `visibleRows` rows around the chosen one; lines folded into one. The `none` row comes
+    /// first, with a cross, dimmed unless chosen.
+    private func list(_ items: [String], selected: Int, none: String?) -> some View {
+        let rows = (none.map { [$0] } ?? []) + items
+        let first = max(0, min(selected - Self.visibleRows / 2, rows.count - Self.visibleRows))
+        let visible = Array(rows.enumerated()).dropFirst(first).prefix(Self.visibleRows)
         return VStack(spacing: 2) {
             ForEach(visible, id: \.offset) { index, item in
-                Text(item.replacingOccurrences(of: "\n", with: " ⏎ ").trimmingCharacters(in: .whitespaces))
+                let isNone = none != nil && index == 0
+                (isNone ? Text(Image(systemName: "xmark")) + Text(verbatim: "  ") + Text(verbatim: item)
+                        : Text(item.replacingOccurrences(of: "\n", with: " ⏎ ").trimmingCharacters(in: .whitespaces)))
                     .font(.system(size: 14, weight: index == selected ? .semibold : .regular))
+                    .opacity(isNone && index != selected ? 0.6 : 1)
                     .lineLimit(1).truncationMode(.tail)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 10)

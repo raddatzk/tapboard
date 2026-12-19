@@ -1362,6 +1362,26 @@
         }
       }
     },
+    "Don’t paste" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts einfügen"
+          }
+        }
+      }
+    },
+    "Don’t switch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht wechseln"
+          }
+        }
+      }
+    },
     "double" : {
       "localizations" : {
         "de" : {
