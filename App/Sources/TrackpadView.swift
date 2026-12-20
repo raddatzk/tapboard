@@ -32,6 +32,7 @@ struct TrackpadView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var hovered: ZoneID?
+    @State private var hoveredHalf: EdgeHalf = .lower
     @State private var isHovering = false
     @State private var dragging: DragTarget?
     @State private var flash: ZoneID?
@@ -69,13 +70,16 @@ struct TrackpadView: View {
             .gesture(mode == .edit ? drag(scale: scale) : nil)
             .simultaneousGesture(SpatialTapGesture().onEnded { value in
                 guard mode == .edit else { return }
-                select?(zone(at: value.location, scale: scale))
+                let zone = zone(at: value.location, scale: scale)
+                if case let .edge(edge) = zone { engine.editedHalf = half(at: value.location, of: edge, scale: scale) }
+                select?(zone)
             })
             .onContinuousHover { phase in
                 guard mode == .edit else { return }
                 if case let .active(location) = phase {
                     isHovering = true
                     hovered = zone(at: location, scale: scale)
+                    if case let .edge(edge) = hovered { hoveredHalf = half(at: location, of: edge, scale: scale) }
                 } else {
                     isHovering = false
                     hovered = nil
@@ -140,17 +144,34 @@ struct TrackpadView: View {
         }
     }
 
+    /// A whole edge is one band, a split one a band per half.
     @ViewBuilder
     private func edgeBand(_ edge: TapboardCore.Edge, size: CGSize, scale: Double) -> some View {
         let rect = stripRect(edge, size: size, scale: scale)
+        if edgeZone(edge).isSplit {
+            ForEach(EdgeHalf.allCases, id: \.self) { half in
+                let part = rect.half(half, of: edge)
+                band(EdgeSpot(edge, half), rect: edge == .left || edge == .right ? part.insetBy(dx: 0, dy: 1.5) : part.insetBy(dx: 1.5, dy: 0), scale: scale)
+            }
+        } else {
+            band(EdgeSpot(edge), rect: rect, scale: scale)
+        }
+    }
+
+    private func band(_ spot: EdgeSpot, rect: CGRect, scale: Double) -> some View {
+        let edge = spot.edge
         let id = ZoneID.edge(edge)
-        let zone = edgeZone(edge)
+        let zone = edgeZone(edge)[spot.half]
         let vertical = edge == .left || edge == .right
         let length = vertical ? rect.height : rect.width, thickness = vertical ? rect.width : rect.height
-        EdgeInstrument(zone: zone, value: engine.values[edge] ?? nil, detentPX: zone.detentMM.map { $0 * scale },
-                       reversed: edge == .right, trackFirst: edge == .bottom, thickness: thickness)
+        // On a split edge only the half that was touched lights up, and only the edited one is selected.
+        let whole = !edgeZone(edge).isSplit
+        let states = (lit: whole || engine.activeHalf[edge] ?? .lower == spot.half,
+                      selected: whole || engine.editedHalf == spot.half, hot: whole || hoveredHalf == spot.half)
+        return EdgeInstrument(zone: zone, value: engine.values[spot], detentPX: zone.detentMM.map { $0 * scale },
+                              reversed: edge == .right, trackFirst: edge == .bottom, thickness: thickness)
             .frame(width: length, height: thickness)
-            .background(zoneBackground(id, isOff: zone.isOff, cornerRadius: thickness / 2.2))
+            .background(zoneBackground(id, isOff: zone.isOff, cornerRadius: thickness / 2.2, half: states))
             .overlay(practiceMark(done: engine.practicedEdges.contains(edge), isOff: zone.isOff))
             .opacity(isOwn(id) ? 1 : inheritedOpacity)
             .rotationEffect(edge == .left ? .degrees(-90) : edge == .right ? .degrees(90) : .zero)
@@ -184,16 +205,17 @@ struct TrackpadView: View {
     /// The zone's tinted shape: stronger when it does something, accent stroke when selected,
     /// brighter on hover, dashed when it comes from the standard layout, a glow when it fires.
     private func zoneBackground(_ id: ZoneID, isOff: Bool, cornerRadius: Double, outerCorner: Corner? = nil,
-                                outerRadius: Double = 0) -> some View {
+                                outerRadius: Double = 0,
+                                half: (lit: Bool, selected: Bool, hot: Bool) = (true, true, true)) -> some View {
         let shape = ZoneShape(radius: cornerRadius, outerCorner: outerCorner, outerRadius: max(cornerRadius, outerRadius))
         let color = tint(for: id)
-        let selected = selection == id, hot = hovered == id
+        let selected = half.selected && selection == id, hot = half.hot && hovered == id
         let base = isOff ? (dark ? 0.06 : 0.05) : (dark ? 0.24 : 0.16)
         return shape
             .fill(color.opacity(base + (hot ? 0.1 : 0) + (selected ? 0.08 : 0)))
             .overlay(shape.stroke(selected ? color : color.opacity(isOff ? 0.25 : 0.4),
                                   style: StrokeStyle(lineWidth: selected ? 2.5 : 1, dash: isOwn(id) ? [] : [4, 3])))
-            .overlay(shape.fill(color.opacity(flash == id ? 0.55 : 0)).blur(radius: flash == id ? 2 : 0))
+            .overlay(shape.fill(color.opacity(half.lit && flash == id ? 0.55 : 0)).blur(radius: flash == id ? 2 : 0))
     }
 
     @ViewBuilder
@@ -279,7 +301,7 @@ struct TrackpadView: View {
         ForEach([TapboardCore.Edge.right, .left, .top, .bottom], id: \.self) { edge in
             Rectangle()
                 .accessibilityLabel(edge.title)
-                .accessibilityValue(edgeZone(edge).label ?? String(localized: "Off"))
+                .accessibilityValue(edgeZone(edge).label(on: edge) ?? String(localized: "Off"))
                 .accessibilityAddTraits(.isButton)
                 .accessibilityAction { select?(.edge(edge)) }
         }
@@ -308,6 +330,10 @@ struct TrackpadView: View {
         }
         let (edge, distance) = d.min { $0.value < $1.value }!
         return distance <= s.stripMM ? .edge(edge) : nil
+    }
+
+    private func half(at p: CGPoint, of edge: TapboardCore.Edge, scale: Double) -> EdgeHalf {
+        surface.half(Point(x: p.x / scale / surface.widthMM, y: 1 - p.y / scale / surface.heightMM), on: edge)
     }
 
     private func drag(scale: Double) -> some Gesture {
@@ -398,36 +424,57 @@ struct EdgeInstrument: View {
         .padding(.vertical, compact ? 3 : 6)
     }
 
+    /// The fullest version that fits: half an edge is short, and names are long in some languages.
     @ViewBuilder
     private func label(compact: Bool) -> some View {
+        let font = compact ? Font.caption.weight(.semibold) : .callout.weight(.semibold)
+        let small = Font.caption.weight(.semibold)
         switch zone {
         case let .swipe(forward, backward, _), let .stepper(forward, backward, _):
-            HStack(spacing: 6) {
-                end(reversed ? forward : backward, arrow: reversed ? "chevron.up" : "chevron.backward", leading: true)
-                Spacer(minLength: 8)
-                Image(systemName: zone.symbol).font(.caption).foregroundStyle(.secondary)
-                Spacer(minLength: 8)
-                end(reversed ? backward : forward, arrow: reversed ? "chevron.down" : "chevron.forward", leading: false)
+            ViewThatFits(in: .horizontal) {
+                directions(forward, backward, symbol: true).font(font)
+                directions(forward, backward, symbol: false).font(small)
+                directions(forward, backward, symbol: true, names: false).font(font)
             }
-            .font(compact ? .caption.weight(.semibold) : .callout.weight(.semibold))
         default:
-            HStack(spacing: 6) {
-                if !zone.isOff { Image(systemName: zone.symbol) }
-                Text(zone.label ?? String(localized: "Off"))
-                if let value, zone.showsValue {
-                    Text(zone.valueText(value)).monospacedDigit().foregroundStyle(.secondary)
-                }
+            ViewThatFits(in: .horizontal) {
+                name(icon: true).font(font)
+                name(icon: true).font(small)
+                name(icon: false).font(small)
+                name(icon: true).font(small) // cut off
             }
-            .font(compact ? .caption.weight(.semibold) : .callout.weight(.semibold))
             .foregroundStyle(zone.isOff ? .tertiary : .primary)
-            .lineLimit(1)
         }
     }
 
-    private func end(_ action: Action, arrow: String, leading: Bool) -> some View {
+    private func name(icon: Bool) -> some View {
+        HStack(spacing: 6) {
+            if icon, !zone.isOff { Image(systemName: zone.symbol) }
+            Text(zone.label ?? String(localized: "Off"))
+            if let value, zone.showsValue {
+                Text(zone.valueText(value)).monospacedDigit().foregroundStyle(.secondary)
+            }
+        }
+        .lineLimit(1)
+    }
+
+    /// Backward and forward at their ends; without `names` as the actions' symbols.
+    private func directions(_ forward: Action, _ backward: Action, symbol: Bool, names: Bool = true) -> some View {
+        HStack(spacing: 6) {
+            end(reversed ? forward : backward, arrow: reversed ? "chevron.up" : "chevron.backward", leading: true, name: names)
+            Spacer(minLength: 8)
+            if symbol {
+                Image(systemName: zone.symbol).font(.caption).foregroundStyle(.secondary)
+                Spacer(minLength: 8)
+            }
+            end(reversed ? backward : forward, arrow: reversed ? "chevron.down" : "chevron.forward", leading: false, name: names)
+        }
+    }
+
+    private func end(_ action: Action, arrow: String, leading: Bool, name: Bool) -> some View {
         HStack(spacing: 3) {
             if leading { Image(systemName: arrow).foregroundStyle(.secondary) }
-            Text(action.displayName).lineLimit(1)
+            if name { Text(action.displayName).lineLimit(1) } else { Image(systemName: action.symbol) }
             if !leading { Image(systemName: arrow).foregroundStyle(.secondary) }
         }
     }
@@ -441,14 +488,14 @@ struct EdgeInstrument: View {
                 ZStack(alignment: reversed ? .trailing : .leading) {
                     Capsule().fill(.primary.opacity(0.12))
                     Capsule().fill(Color.accentColor).frame(width: max(4, geo.size.width * v))
-                    // The 16 steps of a level slider.
-                    HStack(spacing: 0) {
-                        ForEach(1..<16, id: \.self) { _ in
-                            Spacer()
-                            Rectangle().fill(.background.opacity(0.6)).frame(width: 1)
+                    // The 16 steps of a level slider. A path, as spacers have a minimum width that
+                    // pushed the track out of half an edge.
+                    Path { path in
+                        for i in 1..<16 {
+                            path.addRect(CGRect(x: geo.size.width * Double(i) / 16 - 0.5, y: 0, width: 1, height: geo.size.height))
                         }
-                        Spacer()
                     }
+                    .fill(.background.opacity(0.6))
                 }
             }
             .frame(height: 4)
@@ -480,7 +527,7 @@ struct EdgeInstrument: View {
                     RoundedRectangle(cornerRadius: 1.5).fill(.primary.opacity(i == 2 ? 0.5 : 0.15)).frame(height: 4)
                 }
             }
-        case .off:
+        case .off, .split: // the canvas draws a split edge as two instruments
             EmptyView()
         }
     }
@@ -530,6 +577,7 @@ extension EdgeZone {
     var symbol: String {
         switch self {
         case .off: "circle.dashed"
+        case .split: parts.first { !$0.isOff }?.symbol ?? "circle.dashed"
         case .level(.volume): "speaker.wave.2.fill"
         case .level(.brightness): "sun.max.fill"
         case .level(.keyboardLight): "light.max"

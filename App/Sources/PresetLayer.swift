@@ -183,11 +183,13 @@ extension LayoutPart {
         switch self {
         case let .edge(edge):
             guard let zone = layout.edges[edge] else { return String(localized: "Not set") }
-            switch zone {
-            case let .stepper(forward, backward, _): return String(localized: "Steps: \(name(backward)) ↔ \(name(forward))")
-            case let .swipe(forward, backward, _): return String(localized: "Swipe: \(name(backward)) ↔ \(name(forward))")
-            default: return zone.label ?? String(localized: "Off")
-            }
+            return zone.describe(on: edge) { zone in
+                switch zone {
+                case let .stepper(forward, backward, _): String(localized: "Steps: \(name(backward)) ↔ \(name(forward))")
+                case let .swipe(forward, backward, _): String(localized: "Swipe: \(name(backward)) ↔ \(name(forward))")
+                default: zone.label
+                }
+            } ?? String(localized: "Off")
         case let .corner(corner):
             guard let zone = layout.corners[corner] else { return String(localized: "Not set") }
             var parts: [String] = []

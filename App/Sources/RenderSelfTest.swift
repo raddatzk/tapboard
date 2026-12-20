@@ -77,9 +77,16 @@ enum RenderSelfTest {
     private static func renderWindows(engine: EdgeEngine, mixer: TapboardCore.Grid, to folder: URL) {
         var sample = Profile(name: "Sample", match: ["com.apple.Safari"])
         sample.layout.edges[.bottom] = .stepper(forward: .key(KeyCombo("cmd+]")!), backward: .key(KeyCombo("cmd+[")!), detentMM: 6)
+        sample.layout.edges[.right] = .split(lower: .level(.volume), upper: .off)
         sample.layout.corners[.topLeft] = CornerZone(tap: .shortcut("Focus"), double: .key(KeyCombo("cmd+t")!), patterns: ["..-": .url("https://example.com")])
         sample.layout.glyphs = ["M": .url("message://"), "T": .shell("open -a Terminal")]
         sample.layout.pages = [mixer, .numpad]
+        let undo = EdgeZone.stepper(forward: .key(KeyCombo("cmd+shift+z")!), backward: .key(KeyCombo("cmd+z")!), detentMM: 6)
+        let tracks = EdgeZone.swipe(forward: .builtin(.nextTrack), backward: .builtin(.previousTrack), distanceMM: nil)
+        let split = TapboardCore.Layout(edges: [
+            .right: .split(lower: .level(.volume), upper: .level(.brightness)), .left: .split(lower: tracks, upper: .history(.clipboard)),
+            .top: .split(lower: .level(.keyboardLight), upper: .off), .bottom: .split(lower: undo, upper: tracks),
+        ])
         let profiles = engine.profiles
         // A switched-on preset for its page and the gallery; put back afterwards.
         let savedActive = engine.settings.activePresets
@@ -106,10 +113,15 @@ enum RenderSelfTest {
              CGSize(width: 820, height: 560)),
             ("trackpad-dark", AnyView(TrackpadView(engine: engine, layout: sample.layout, base: engine.baseLayout, mode: .live).padding(30)
                 .background(Color(white: 0.12)).environment(\.colorScheme, .dark)), CGSize(width: 820, height: 560)),
+            // Half edges at the width the app window opens with: names and tracks must fit.
+            ("trackpad-split", AnyView(TrackpadView(engine: engine, layout: split, mode: .edit, selection: .edge(.right)).padding(20)),
+             CGSize(width: 640, height: 410)),
             ("inspector-corner", AnyView(Form { CornerZoneForm(corner: .topLeft, zone: .constant(sample.layout.corners[.topLeft]), inherits: true, engine: engine) }
                 .formStyle(.grouped)), CGSize(width: 380, height: 760)),
             ("inspector-edge", AnyView(Form { EdgeZoneForm(edge: .bottom, zone: .constant(sample.layout.edges[.bottom]), inherits: true, engine: engine) }
                 .formStyle(.grouped)), CGSize(width: 380, height: 600)),
+            ("inspector-edge-split", AnyView(Form { EdgeZoneForm(edge: .right, zone: .constant(sample.layout.edges[.right]), inherits: true, engine: engine) }
+                .formStyle(.grouped)), CGSize(width: 380, height: 480)),
             ("library", AnyView(ActionLibraryView(apps: ["com.blackmagic-design.DaVinciResolve"]) { _ in }), CGSize(width: 380, height: 480)),
             ("gallery", AnyView(PresetGallery(engine: engine, profiles: profiles) { _ in }.background(.background)), CGSize(width: 960, height: 720)),
             ("grid-editor", AnyView(GridPagesEditor(pages: sample.layout.pages, inherits: true, engine: engine) { _ in }.padding(20)),

@@ -28,10 +28,10 @@ struct TouchViewerView: View {
             HStack(alignment: .top, spacing: 24) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Levels").font(.headline)
-                    ForEach(Edge.allCases.filter { engine.control(on: $0) != nil }, id: \.self) { edge in
+                    ForEach(engine.edgeSpots.filter { engine.control(on: $0) != nil }, id: \.self) { spot in
                         HStack {
-                            Text(engine.control(on: edge)?.name ?? "").frame(width: 110, alignment: .leading)
-                            if let value = engine.values[edge] {
+                            Text(engine.control(on: spot)?.name ?? "").frame(width: 110, alignment: .leading)
+                            if let value = engine.values[spot] {
                                 ProgressView(value: value).frame(width: 120)
                             } else {
                                 Text("unavailable").foregroundStyle(.secondary)
@@ -74,7 +74,9 @@ struct TrackpadCanvas: View {
                 .bottom: CGRect(x: 0, y: size.height - strip, width: size.width, height: strip),
             ]
             for (edge, rect) in strips where config.edges.contains(edge) {
-                context.fill(Path(rect), with: .color(.accentColor.opacity(0.10)))
+                for half in config.edgeHalves[edge] ?? Set(EdgeHalf.allCases) {
+                    context.fill(Path(rect.half(half, of: edge)), with: .color(.accentColor.opacity(0.10)))
+                }
             }
             let corner = config.cornerMM * scale
             for c in config.corners {

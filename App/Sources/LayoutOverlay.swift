@@ -253,7 +253,7 @@ struct SharedOverlay: View {
     }
 
     private func edge(_ edge: TapboardCore.Edge) -> some View {
-        Text(layout.zone(edge).label ?? "–")
+        Text(layout.zone(edge).label(on: edge) ?? "–")
             .font(.system(size: 14, weight: .semibold))
             .opacity(layout.zone(edge).isOff ? 0.4 : 1)
             .multilineTextAlignment(.center)
@@ -293,9 +293,23 @@ extension GridControl.Output {
 }
 
 extension EdgeZone {
+    /// What the edge does, a split one with the halves in use by name; nil when it does nothing.
+    func label(on edge: TapboardCore.Edge) -> String? {
+        describe(on: edge) { $0.label }
+    }
+
+    /// `text` for a whole edge, "Lower half: …" for each half in use of a split one.
+    func describe(on edge: TapboardCore.Edge, text: (EdgeZone) -> String?) -> String? {
+        guard isSplit else { return text(self) }
+        let halves = EdgeHalf.allCases.compactMap { half in text(self[half]).map { "\(half.title(on: edge)): \($0)" } }
+        return halves.isEmpty ? nil : halves.joined(separator: " · ")
+    }
+
+    /// Without the names of the halves: for a whole edge or one half.
     var label: String? {
         switch self {
         case .off: nil
+        case .split: parts.compactMap(\.label).joined(separator: " · ")
         case let .level(level): level.spokenName
         case let .stepper(forward, backward, _): "\(backward.shortLabel) ↔ \(forward.shortLabel)"
         case let .swipe(forward, backward, _): String(localized: "Swipe: \(backward.shortLabel) / \(forward.shortLabel)")

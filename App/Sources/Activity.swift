@@ -149,7 +149,7 @@ struct Activity: Identifiable, Hashable {
             return Suggestion(text: String(localized: "To slide, move along the edge first; a move towards the middle is a pointer move. Wider edges catch slides that start further in."),
                               change: wider > settings.stripMM ? .stripMM(wider) : nil, zone: nil)
         case .released(.palm):
-            return Suggestion(text: String(localized: "Contacts wider than 10 mm count as a palm. Use a fingertip, not the flat finger."), change: nil, zone: nil)
+            return Suggestion(text: String(localized: "Wide contacts count as a palm, and so do large ones that barely touch. Use a fingertip, not the flat finger."), change: nil, zone: nil)
         case .letter(nil), .letterMissed:
             return Suggestion(text: String(localized: "Draw the letter in one stroke, large, as a capital, while holding Fn. Only the letters in the layout are tried."),
                               change: nil, zone: nil)

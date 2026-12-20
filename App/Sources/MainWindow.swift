@@ -629,7 +629,7 @@ struct LayoutPage: View {
         switch zone {
         case let .edge(e):
             let own = layout.edges[e]
-            return (own ?? base?.zone(e) ?? .off).label.map { own == nil && base != nil ? String(localized: "\($0) (from \(inheritedName))") : $0 } ?? String(localized: "Off")
+            return (own ?? base?.zone(e) ?? .off).label(on: e).map { own == nil && base != nil ? String(localized: "\($0) (from \(inheritedName))") : $0 } ?? String(localized: "Off")
         case let .corner(c):
             let own = layout.corners[c]
             return (own ?? base?.zone(c) ?? .off).summary.map { own == nil && base != nil ? String(localized: "\($0) (from \(inheritedName))") : $0 } ?? String(localized: "Does nothing yet")

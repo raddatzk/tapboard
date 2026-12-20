@@ -4,7 +4,7 @@ public enum Level: String, CaseIterable, Hashable, Sendable {
 }
 
 /// What an edge does (CONCEPT.md "Concepts": Control).
-public enum EdgeZone: Hashable, Sendable {
+public indirect enum EdgeZone: Hashable, Sendable {
     case off
     /// A slider over a system level, starting from its current value, 16 steps.
     case level(Level)
@@ -18,8 +18,51 @@ public enum EdgeZone: Hashable, Sendable {
     /// Scrub through recent clipboard items or the frontmost app's windows; the lift pastes or
     /// raises the one chosen (CONCEPT.md "History scrubbing").
     case history(HistorySource)
+    /// Two halves with a control of their own, or none: a touch belongs to the half it starts in.
+    /// Never nested; set halves through the subscript.
+    case split(lower: EdgeZone, upper: EdgeZone)
 
-    public var isOff: Bool { self == .off }
+    public var isOff: Bool { parts.allSatisfy { $0 == .off } }
+
+    /// The halves of a split edge (lower first), otherwise the zone itself.
+    public var parts: [EdgeZone] {
+        if case let .split(lower, upper) = self { [lower, upper] } else { [self] }
+    }
+
+    public var isSplit: Bool { parts.count > 1 }
+
+    /// What a half does; on a whole edge both are the edge itself. Setting one splits the edge.
+    public subscript(half: EdgeHalf) -> EdgeZone {
+        get { half == .lower ? parts.first! : parts.last! }
+        set {
+            self = half == .lower ? .split(lower: newValue, upper: self[.upper]) : .split(lower: self[.lower], upper: newValue)
+        }
+    }
+}
+
+/// A half of an edge: `lower` is the bottom half of a side edge and the left half of the top and
+/// bottom edges (where `Surface.alongMM` starts).
+public enum EdgeHalf: String, CaseIterable, Hashable, Sendable {
+    case lower, upper
+
+    /// The half's name in profiles.
+    public func profileName(on edge: Edge) -> String {
+        switch edge {
+        case .left, .right: rawValue
+        case .top, .bottom: self == .lower ? "left" : "right"
+        }
+    }
+}
+
+/// One half of one edge; a whole edge counts as its lower half.
+public struct EdgeSpot: Hashable, Sendable {
+    public let edge: Edge
+    public let half: EdgeHalf
+
+    public init(_ edge: Edge, _ half: EdgeHalf = .lower) {
+        self.edge = edge
+        self.half = half
+    }
 }
 
 public enum HistorySource: String, CaseIterable, Hashable, Sendable {
@@ -109,6 +152,10 @@ public struct Layout: Hashable, Sendable {
     public func recognizerConfig(base: EdgeRecognizerConfig) -> EdgeRecognizerConfig {
         var config = base
         config.edges = Set(Edge.allCases.filter { !zone($0).isOff })
+        config.edgeHalves = [:]
+        for edge in config.edges where zone(edge).isSplit {
+            config.edgeHalves[edge] = Set(EdgeHalf.allCases.filter { !zone(edge)[$0].isOff })
+        }
         config.corners = Set(Corner.allCases.filter { !zone($0).isOff })
         config.patternCorners = Set(Corner.allCases.filter { !zone($0).patterns.isEmpty })
         config.doubleTapCorners = Set(Corner.allCases.filter { zone($0).double != nil && !config.patternCorners.contains($0) })

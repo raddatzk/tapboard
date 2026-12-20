@@ -37,6 +37,11 @@ public struct Surface: Hashable, Sendable {
         abs(alongMM(p, on: edge) - alongMM(origin, on: edge))
     }
 
+    /// The half of an edge a point lies in.
+    public func half(_ p: Point, on edge: Edge) -> EdgeHalf {
+        alongMM(p, on: edge) < length(of: edge) / 2 ? .lower : .upper
+    }
+
     public func length(of edge: Edge) -> Double {
         switch edge {
         case .left, .right: heightMM

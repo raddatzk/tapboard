@@ -43,7 +43,7 @@ struct ZoneWriter {
     func zones(_ layout: Layout) -> [(Node, Node)] {
         var zones: [(Node, Node)] = []
         for edge in [Edge.left, .right, .top, .bottom] {
-            if let zone = layout.edges[edge] { zones.append((.text(edge.rawValue), self.edge(zone))) }
+            if let zone = layout.edges[edge] { zones.append((.text(edge.rawValue), self.edge(zone, on: edge))) }
         }
         for corner in [Corner.topLeft, .topRight, .bottomLeft, .bottomRight] {
             if let zone = layout.corners[corner] { zones.append((.text("corner.\(corner.rawValue)"), self.corner(zone))) }
@@ -51,8 +51,10 @@ struct ZoneWriter {
         return zones
     }
 
-    func edge(_ zone: EdgeZone) -> Node {
+    func edge(_ zone: EdgeZone, on edge: Edge) -> Node {
         switch zone {
+        case .split:
+            return Node(EdgeHalf.allCases.map { (.text($0.profileName(on: edge)), self.edge(zone[$0], on: edge)) })
         case .off:
             return Node([(.text("control"), .text("off"))])
         case let .level(level):

@@ -55,6 +55,20 @@ struct EdgeRecognizerTraceTests {
         #expect(holds == palmReleases, "holds \(holds), released as palm \(palmReleases): \(events)")
     }
 
+    @Test("A palm grazing the right edge is never held")
+    func grazingPalmIsIgnored() throws {
+        let events = try TraceFixture("palm-light-right-edge").events()
+        #expect(events.isEmpty, "\(events)")
+    }
+
+    @Test("The lightest finger slides still work")
+    func lightFingersAreClaimed() throws {
+        let events = try TraceFixture("light-finger-right-edge").events()
+        // 13 touches; one only tapped the edge.
+        #expect(events.claims == Array(repeating: .right, count: 12), "\(events.claims)")
+        #expect(!events.contains(.release(.palm)))
+    }
+
     @Test("Every hold ends in a claim or a release")
     func holdsAreResolved() throws {
         for name in ["right-edge-slide", "click-near-edge", "corner-double-tap", "palm-while-typing", "bottom-edge-swipe"] {

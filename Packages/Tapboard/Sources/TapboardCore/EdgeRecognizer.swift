@@ -4,6 +4,9 @@ public struct EdgeRecognizerConfig: Hashable, Sendable {
     public var stripMM: Double = 12
     /// Wider contacts are palms.
     public var maxFingerWidthMM: Double = 10
+    /// Contacts that land lightly and longer than this are grazing palms (spike round 6: light
+    /// fingertips at the edge land ≤ 8.6 mm long, grazing palms ≥ 10.0 mm).
+    public var maxLightLandingMM: Double = 9.5
     /// A second finger arrives 0–24 ms after the first in a scroll; never claim before this.
     public var multiFingerWindow: Double = 0.030
     /// Movement along the edge that turns a held touch into a slider (reached in 50–100 ms).
@@ -18,6 +21,8 @@ public struct EdgeRecognizerConfig: Hashable, Sendable {
     public var quickReleaseRatio: Double = 3
     public var quickReleaseSettle: Double = 0.024
     public var edges: Set<Edge> = Set(Edge.allCases)
+    /// For split edges: the halves in use. A touch that starts in the other half passes through.
+    public var edgeHalves: [Edge: Set<EdgeHalf>] = [:]
     /// Corners that take taps.
     public var corners: Set<Corner> = Set(Corner.allCases)
     /// Corners with a double-tap action: a single tap there is reported only once the double-tap
@@ -98,6 +103,8 @@ public struct EdgeRecognizer: Sendable {
     public let config: EdgeRecognizerConfig
     private var palmFilter: PalmFilter
     private var phase: Phase = .idle
+    /// The half of the edge the last claimed touch started in, however far it slid since.
+    public private(set) var claimedHalf: EdgeHalf = .lower
     /// The last tap: its corner and when it lifted, waiting for a second one.
     private var lastTap: (corner: Corner, liftedAt: Double)?
     /// A rhythm in progress: its corner, the taps so far and when the last one lifted.
@@ -135,7 +142,7 @@ public struct EdgeRecognizer: Sendable {
     public init(surface: Surface, config: EdgeRecognizerConfig = EdgeRecognizerConfig()) {
         self.surface = surface
         self.config = config
-        self.palmFilter = PalmFilter(maxFingerWidthMM: config.maxFingerWidthMM)
+        self.palmFilter = PalmFilter(maxFingerWidthMM: config.maxFingerWidthMM, maxLightLandingMM: config.maxLightLandingMM)
     }
 
     public var isHolding: Bool {
@@ -274,6 +281,7 @@ public struct EdgeRecognizer: Sendable {
                 .max { $0.1 < $1.1 }
             if elapsed >= config.multiFingerWindow, let (edge, _) = best {
                 phase = .claimed(id: id, edge: edge)
+                claimedHalf = surface.half(origin, on: edge)
                 return events + flushTap() + [.claim(edge), .slide(edge, alongMM: surface.alongMM(finger.position, on: edge))]
             }
             phase = .pending(pending)
@@ -383,6 +391,8 @@ public struct EdgeRecognizer: Sendable {
     }
 
     private func strips(containing p: Point) -> Set<Edge> {
-        Set(config.edges.filter { surface.distanceMM(p, from: $0) <= config.stripMM })
+        Set(config.edges.filter {
+            surface.distanceMM(p, from: $0) <= config.stripMM && config.edgeHalves[$0]?.contains(surface.half(p, on: $0)) != false
+        })
     }
 }

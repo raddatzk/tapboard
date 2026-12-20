@@ -34,10 +34,35 @@ struct EdgeZoneForm: View {
         }
     }
 
+    /// What the form edits: the whole edge, or the chosen half of a split one.
+    private var part: EdgeZone? {
+        get { isSplit ? zone?[engine.editedHalf] : zone }
+        nonmutating set {
+            if isSplit, let newValue { zone?[engine.editedHalf] = newValue } else { zone = newValue }
+        }
+    }
+
+    private var isSplit: Bool { zone?.isSplit == true }
+
+    /// Splitting keeps the control on the lower (left) half; joining keeps the chosen half, or the
+    /// other one if that does nothing.
+    private var splitBinding: Binding<Bool> {
+        Binding { isSplit } set: { split in
+            guard let current = zone, split != current.isSplit else { return }
+            if split {
+                zone = .split(lower: current, upper: .off)
+                engine.editedHalf = .lower
+            } else {
+                let chosen = current[engine.editedHalf]
+                zone = chosen.isOff ? current.parts.first { !$0.isOff } ?? .off : chosen
+            }
+        }
+    }
+
     private var kind: Kind {
-        switch zone {
+        switch part {
         case nil: .inherit
-        case .off: .off
+        case .off, .split: .off
         case .level: .level
         case .stepper: .stepper
         case .swipe: .swipe
@@ -49,7 +74,7 @@ struct EdgeZoneForm: View {
     private var kindBinding: Binding<Kind> {
         Binding { kind } set: { new in
             guard new != kind else { return }
-            zone = switch new {
+            part = switch new {
             case .inherit: nil
             case .off: .off
             case .level: .level(.volume)
@@ -67,9 +92,26 @@ struct EdgeZoneForm: View {
     }
 
     var body: some View {
+        if let zone, isSplit || !zone.isOff {
+            Section {
+                Toggle("Split into two halves", isOn: splitBinding)
+                if isSplit {
+                    Picker("Half", selection: Binding { engine.editedHalf } set: { engine.editedHalf = $0 }) {
+                        // As they lie on the pad: the upper half above, the left one first.
+                        ForEach(edge == .left || edge == .right ? [EdgeHalf.upper, .lower] : [.lower, .upper], id: \.self) {
+                            Text($0.title(on: edge)).tag($0)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                }
+            } footer: {
+                if isSplit { Text("A slide belongs to the half it starts in and may run past the middle. A half that is off is normal trackpad.") }
+            }
+        }
         Section {
             Picker("Control", selection: kindBinding) {
-                ForEach(Kind.allCases.filter { inherits || $0 != .inherit }) { kind in
+                ForEach(Kind.allCases.filter { inherits && !isSplit || $0 != .inherit }) { kind in
                     Text(kind == .inherit ? String(localized: "Use \(inheritedFrom)") : kind.title).tag(kind)
                 }
             }
@@ -79,10 +121,10 @@ struct EdgeZoneForm: View {
 
     @ViewBuilder
     private var details: some View {
-        switch zone {
+        switch part {
         case let .level(level):
             Section {
-                Picker("Level", selection: Binding { level } set: { zone = .level($0) }) {
+                Picker("Level", selection: Binding { level } set: { part = .level($0) }) {
                     ForEach(Level.allCases, id: \.self) { Text($0.spokenName) }
                 }
             } footer: {
@@ -91,16 +133,16 @@ struct EdgeZoneForm: View {
         case let .stepper(forward, backward, detent):
             Section {
                 labeled(directions.forward) {
-                    ActionEditor(action: Binding { forward } set: { zone = .stepper(forward: $0 ?? forward, backward: backward, detentMM: detent) },
+                    ActionEditor(action: Binding { forward } set: { part = .stepper(forward: $0 ?? forward, backward: backward, detentMM: detent) },
                                  allowsNone: false, tryIt: engine.tryAction, apps: apps)
                 }
                 labeled(directions.backward) {
-                    ActionEditor(action: Binding { backward } set: { zone = .stepper(forward: forward, backward: $0 ?? backward, detentMM: detent) },
+                    ActionEditor(action: Binding { backward } set: { part = .stepper(forward: forward, backward: $0 ?? backward, detentMM: detent) },
                                  allowsNone: false, tryIt: engine.tryAction, apps: apps)
                 }
                 LabeledContent("Detent") {
                     HStack {
-                        Slider(value: Binding { detent } set: { zone = .stepper(forward: forward, backward: backward, detentMM: ($0 * 2).rounded() / 2) },
+                        Slider(value: Binding { detent } set: { part = .stepper(forward: forward, backward: backward, detentMM: ($0 * 2).rounded() / 2) },
                                in: 1...15)
                         Text(String(format: "%.1f mm", detent)).monospacedDigit().frame(width: 60, alignment: .trailing)
                     }
@@ -112,20 +154,20 @@ struct EdgeZoneForm: View {
         case let .swipe(forward, backward, distance):
             Section {
                 labeled(directions.forward) {
-                    ActionEditor(action: Binding { forward } set: { zone = .swipe(forward: $0 ?? forward, backward: backward, distanceMM: distance) },
+                    ActionEditor(action: Binding { forward } set: { part = .swipe(forward: $0 ?? forward, backward: backward, distanceMM: distance) },
                                  allowsNone: false, tryIt: engine.tryAction, apps: apps)
                 }
                 labeled(directions.backward) {
-                    ActionEditor(action: Binding { backward } set: { zone = .swipe(forward: forward, backward: $0 ?? backward, distanceMM: distance) },
+                    ActionEditor(action: Binding { backward } set: { part = .swipe(forward: forward, backward: $0 ?? backward, distanceMM: distance) },
                                  allowsNone: false, tryIt: engine.tryAction, apps: apps)
                 }
                 Toggle("Own swipe distance", isOn: Binding { distance != nil } set: {
-                    zone = .swipe(forward: forward, backward: backward, distanceMM: $0 ? engine.settings.swipeDistanceMM : nil)
+                    part = .swipe(forward: forward, backward: backward, distanceMM: $0 ? engine.settings.swipeDistanceMM : nil)
                 })
                 if let distance {
                     LabeledContent("Distance") {
                         HStack {
-                            Slider(value: Binding { distance } set: { zone = .swipe(forward: forward, backward: backward, distanceMM: $0.rounded()) },
+                            Slider(value: Binding { distance } set: { part = .swipe(forward: forward, backward: backward, distanceMM: $0.rounded()) },
                                    in: Settings.ranges.swipeDistanceMM)
                             Text(String(format: "%.0f mm", distance)).monospacedDigit().frame(width: 50, alignment: .trailing)
                         }
@@ -136,15 +178,15 @@ struct EdgeZoneForm: View {
             }
         case let .midi(controller, channel):
             Section {
-                Stepper("Controller (CC): \(controller)", value: Binding { controller } set: { zone = .midi(controller: $0, channel: channel) }, in: 0...127)
-                Stepper("Channel: \(channel)", value: Binding { channel } set: { zone = .midi(controller: controller, channel: $0) }, in: 1...16)
+                Stepper("Controller (CC): \(controller)", value: Binding { controller } set: { part = .midi(controller: $0, channel: channel) }, in: 0...127)
+                Stepper("Channel: \(channel)", value: Binding { channel } set: { part = .midi(controller: controller, channel: $0) }, in: 1...16)
                 Button("Send Test Sweep") { engine.sendTestMIDI(controller: controller, channel: channel) }
             } footer: {
                 Text("Sends 0–127 across the slider travel from the virtual MIDI source “tapboard”. For MIDI learn, start learning in the app, then click Send Test Sweep or touch the edge.")
             }
         case let .history(source):
             Section {
-                Picker("Scrub through", selection: Binding { source } set: { zone = .history($0) }) {
+                Picker("Scrub through", selection: Binding { source } set: { part = .history($0) }) {
                     Text("Clipboard history").tag(HistorySource.clipboard)
                     Text("Windows of the frontmost app").tag(HistorySource.windows)
                 }
@@ -152,8 +194,11 @@ struct EdgeZoneForm: View {
             } footer: {
                 Text("Slide to choose, lift to paste or to raise the window. The clipboard history stays in memory and skips passwords; its length and Clear History are in Settings → General.")
             }
-        case .off:
-            Section { Text("The edge does nothing; touches there are normal trackpad use.").foregroundStyle(.secondary) }
+        case .off, .split:
+            Section {
+                (isSplit ? Text("This half does nothing; touches there are normal trackpad use.")
+                    : Text("The edge does nothing; touches there are normal trackpad use.")).foregroundStyle(.secondary)
+            }
         case nil:
             Section { Text("This profile leaves the edge to the standard layout.").foregroundStyle(.secondary) }
         }
@@ -165,13 +210,13 @@ struct EdgeZoneForm: View {
             Button("Zoom in / out") { setSteps("cmd+=", "cmd+-", 6) }
             Button("Arrow keys right / left") { setSteps("right", "left", 2) }
             Button("Arrow keys up / down") { setSteps("up", "down", 3) }
-            Button("Volume up / down") { zone = .stepper(forward: .builtin(.volumeUp), backward: .builtin(.volumeDown), detentMM: 4) }
+            Button("Volume up / down") { part = .stepper(forward: .builtin(.volumeUp), backward: .builtin(.volumeDown), detentMM: 4) }
         }
         .fixedSize()
     }
 
     private func setSteps(_ forward: String, _ backward: String, _ detent: Double) {
-        zone = .stepper(forward: .key(KeyCombo(forward)!), backward: .key(KeyCombo(backward)!), detentMM: detent)
+        part = .stepper(forward: .key(KeyCombo(forward)!), backward: .key(KeyCombo(backward)!), detentMM: detent)
     }
 }
 

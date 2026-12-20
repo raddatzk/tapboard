@@ -115,8 +115,12 @@ final class EdgeEngine {
     @ObservationIgnored private var lastDevice: UInt64?
     @ObservationIgnored private var scriptBridge: ScriptBridge?
     @ObservationIgnored private var scripts: ScriptEngine?
-    /// The edges' current levels, 0…1 (nil: control unavailable).
-    private(set) var values: [Edge: Double] = [:]
+    /// The edges' current levels, 0…1, by half for split edges (nil: control unavailable).
+    private(set) var values: [EdgeSpot: Double] = [:]
+    /// Split edges: the half the last touch on each belongs to.
+    private(set) var activeHalf: [Edge: EdgeHalf] = [:]
+    /// Split edges: the half the inspector edits; a click on the trackpad drawing picks it.
+    var editedHalf: EdgeHalf = .lower
     /// For the touch viewer: the latest frame (at most ~30 per second) and the latest decisions.
     private(set) var latestFrame: TouchFrame?
     private(set) var recentEvents: [String] = []
@@ -177,15 +181,29 @@ final class EdgeEngine {
     /// The recognizer settings for the current layout and tuning.
     var recognizerConfig: EdgeRecognizerConfig { layout.recognizerConfig(base: settings.recognizerConfig) }
 
-    /// The level control on an edge, if the edge is a level slider.
-    func control(on edge: Edge) -> (any LevelControl)? {
-        if case let .level(level) = layout.zone(edge) { levelControls[level] } else { nil }
+    /// The level control on an edge or a half of one, if it is a level slider.
+    func control(on spot: EdgeSpot) -> (any LevelControl)? {
+        if case let .level(level) = layout.zone(spot.edge)[spot.half] { levelControls[level] } else { nil }
     }
+
+    /// Every edge, split ones as two halves.
+    var edgeSpots: [EdgeSpot] {
+        Edge.allCases.flatMap { edge in
+            layout.zone(edge).isSplit ? EdgeHalf.allCases.map { EdgeSpot(edge, $0) } : [EdgeSpot(edge)]
+        }
+    }
+
+    /// Where the touch on an edge is, and what it does there.
+    private func spot(_ edge: Edge) -> EdgeSpot {
+        EdgeSpot(edge, layout.zone(edge).isSplit ? activeHalf[edge] ?? .lower : .lower)
+    }
+
+    private func touchedZone(_ edge: Edge) -> EdgeZone { layout.zone(edge)[spot(edge).half] }
 
     /// Reads every slider's current level (it may have changed through the keyboard).
     func refreshValues() {
         values = [:]
-        for edge in Edge.allCases { values[edge] = control(on: edge)?.read() }
+        for spot in edgeSpots { values[spot] = control(on: spot)?.read() }
     }
 
     /// New settings, profiles or frontmost app: if the layout changed, drop any touch in progress
@@ -441,10 +459,10 @@ final class EdgeEngine {
         let steps = gestureSteps.removeValue(forKey: edge) ?? 0
         let start = gestureStart.removeValue(forKey: edge)
         let summary: String
-        switch layout.zone(edge) {
+        switch touchedZone(edge) {
         case let .level(level):
             func percent(_ v: Double?) -> String { v.map { "\(Int(($0 * 100).rounded())) %" } ?? "?" }
-            summary = "\(level.spokenName) \(percent(start)) → \(percent(values[edge] ?? nil))"
+            summary = "\(level.spokenName) \(percent(start)) → \(percent(values[spot(edge)]))"
         case let .stepper(forward, backward, _):
             guard steps != 0 else { return }
             summary = "\(abs(steps)) × \((steps > 0 ? forward : backward).displayName)"
@@ -452,10 +470,10 @@ final class EdgeEngine {
             guard steps != 0 else { summary = String(localized: "swipe too short"); break }
             summary = (steps > 0 ? forward : backward).displayName
         case let .midi(controller, _):
-            summary = String(localized: "MIDI CC \(controller) → \(Int(((values[edge] ?? nil) ?? 0) * 127))")
+            summary = String(localized: "MIDI CC \(controller) → \(Int((values[spot(edge)] ?? 0) * 127))")
         case .history(.clipboard): summary = String(localized: "clipboard history")
         case .history(.windows): summary = "windows"
-        case .off: return
+        case .off, .split: return
         }
         note(.edge(edge, summary: summary))
     }
@@ -577,7 +595,8 @@ final class EdgeEngine {
         let (edge, distance) = Edge.allCases.map { ($0, surface.distanceMM(touch.position, from: $0)) }.min { $0.1 < $1.1 }!
         log.debug("""
             touch-down: \(distance, format: .fixed(precision: 1)) mm from the \(edge.rawValue, privacy: .public) edge, \
-            width \(touch.minorAxisMM, format: .fixed(precision: 1)) mm, \(onSurface.count) contact(s), hop \(hopMS, format: .fixed(precision: 1)) ms
+            \(touch.minorAxisMM, format: .fixed(precision: 1)) × \(touch.majorAxisMM, format: .fixed(precision: 1)) mm, \
+            density \(touch.density, format: .fixed(precision: 2)), \(onSurface.count) contact(s), hop \(hopMS, format: .fixed(precision: 1)) ms
             """)
     }
 
@@ -658,7 +677,8 @@ final class EdgeEngine {
             gate.claim()
             practicedEdges.insert(edge)
             gestureSteps[edge] = 0
-            gestureStart[edge] = values[edge] ?? nil
+            activeHalf[edge] = recognizers[device]?.claimedHalf
+            gestureStart[edge] = values[spot(edge)]
             beginGesture(on: edge)
             fire(.edge(edge))
         case let .slide(edge, along):
@@ -671,7 +691,7 @@ final class EdgeEngine {
             if reason != .lifted { note(.released(reason)) }
             log.debug("hold ended: \(self.gate.holdStats.description, privacy: .public)")
         case let .end(edge):
-            if case let .level(slider) = gestures[edge], case let .level(level) = layout.zone(edge) {
+            if case let .level(slider) = gestures[edge], case let .level(level) = touchedZone(edge) {
                 announce(String(localized: "\(level.spokenName) \(Int((slider.steppedValue * 100).rounded())) percent"))
             }
             if case let .history(_, session) = gestures[edge] { finishHistory(session, on: edge) }
@@ -726,7 +746,7 @@ final class EdgeEngine {
 
     /// A slider was claimed: set up what its zone needs.
     private func beginGesture(on edge: Edge) {
-        switch layout.zone(edge) {
+        switch touchedZone(edge) {
         case let .level(level):
             guard let control = levelControls[level], let value = control.read() else { return }
             let slider = RelativeSlider(value: value, spanMM: settings.sliderSpanMM)
@@ -758,7 +778,7 @@ final class EdgeEngine {
             session.scrub = HistoryScrub(count: session.titles.count)
             gestures[edge] = .history(Stepper(detentMM: source.detentMM), session)
             showHistory(session, on: edge)
-        case .off:
+        case .off, .split: // `touchedZone` is never split
             gestures[edge] = nil
         }
     }
@@ -787,7 +807,7 @@ final class EdgeEngine {
 
     /// The clipboard is only watched while some layout scrubs through it.
     private func updateClipboardWatch() {
-        let uses = { (layout: Layout) in layout.edges.values.contains(.history(.clipboard)) }
+        let uses = { (layout: Layout) in layout.edges.values.contains { $0.parts.contains(.history(.clipboard)) } }
         let needed = uses(baseLayout) || profiles.library.profiles.contains { uses($0.layout) }
         clipboard.limit = settings.clipboardHistoryLength
         if needed { clipboard.start() } else if clipboard.isRunning { clipboard.stop() }
@@ -795,12 +815,12 @@ final class EdgeEngine {
 
     private func slide(_ edge: Edge, along: Double, device: UInt64) {
         guard let gesture = gestures[edge] else { return }
-        switch (gesture, layout.zone(edge)) {
+        switch (gesture, touchedZone(edge)) {
         case (.level(var slider), .level(let level)):
             if let feedback = slider.move(toAlongMM: along) {
                 levelControls[level]?.write(slider.steppedValue)
                 haptic(feedback == .tick ? .tick : .endStop, device: device)
-                values[edge] = slider.steppedValue
+                values[spot(edge)] = slider.steppedValue
                 showLevel(on: edge, slider)
             }
             gestures[edge] = .level(slider)
@@ -830,7 +850,7 @@ final class EdgeEngine {
             if slider.move(toAlongMM: along) != nil {
                 let value = Int((slider.value * 127).rounded())
                 midiValues[key] = slider.value
-                values[edge] = slider.value
+                values[spot(edge)] = slider.value
                 midiSender?(key.controller, key.channel, value)
                 haptic(slider.step == 0 || slider.step == slider.steps ? .endStop : .tick, device: device)
                 if settings.showLevelHUD {
@@ -921,7 +941,7 @@ final class EdgeEngine {
     }
 
     private func showLevel(on edge: Edge, _ slider: RelativeSlider) {
-        guard settings.showLevelHUD, case let .level(level) = layout.zone(edge) else { return }
+        guard settings.showLevelHUD, case let .level(level) = touchedZone(edge) else { return }
         let v = slider.steppedValue
         let symbol = switch level {
         case .volume: v == 0 ? "speaker.slash.fill" : v < 0.34 ? "speaker.wave.1.fill" : v < 0.67 ? "speaker.wave.2.fill" : "speaker.wave.3.fill"

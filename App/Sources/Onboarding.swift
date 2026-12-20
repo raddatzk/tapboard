@@ -158,7 +158,7 @@ struct OnboardingView: View {
     /// What to try next, in words.
     private var nextHint: String {
         if let edge = activeEdges.first(where: { !engine.practicedEdges.contains($0) }) {
-            return String(localized: "Next: \(edge.title) – slide along it (\(engine.baseLayout.zone(edge).label ?? "")).")
+            return String(localized: "Next: \(edge.title) – slide along it (\(engine.baseLayout.zone(edge).label(on: edge) ?? "")).")
         }
         if let corner = activeCorners.first(where: { !engine.practicedCorners.contains($0) }) {
             return String(localized: "Next: the corner \(corner.title) – \(engine.baseLayout.zone(corner).summary ?? "").")

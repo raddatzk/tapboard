@@ -202,7 +202,7 @@ extension Layout {
     /// Every action in the layout: edges, corners, letters and grid buttons.
     public var actions: [Action] {
         var all: [Action] = []
-        for zone in edges.values {
+        for zone in edges.values.flatMap(\.parts) {
             switch zone {
             case let .stepper(forward, backward, _), let .swipe(forward, backward, _): all += [forward, backward]
             default: break

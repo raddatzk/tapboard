@@ -129,6 +129,18 @@ Open tuning: the release delay of a pointer move from the edge (median 119 ms) i
 
 Ten trials with id 6, random order, each variant twice: **both runs of every variant agreed.** arg2 = 1: same; arg2 = 2 and 5: stronger; arg3 = 0.5: stronger; arg3 = 2: weaker. So arg2 ≥ 2 raises the strength (a "haptic strength" setting is possible); arg3 behaves inversely, perhaps a duration or sharpness.
 
+## Round 6: grazing palms (20 Dec 2026)
+
+`round6.sh`, after a report that the ball of the hand barely touching the right edge still triggered it. Traces: `palm-light-right-edge` (four contacts, of which one reached the surface; the others only hovered, states 1–2) and `light-finger-right-edge` (13 touches as light as possible). One palm was too few: a first rule from it (wider than 7.5 mm and longer than 10 mm while light) missed most palms in use. The app's debug log of 52 grazing touches in a row gave the real spread.
+
+| At touch-down, density below 0.65 | Width | Length |
+|---|---|---|
+| Grazing palms in use (52, log) | 6.3–10.6 mm | 10.0–14.4 mm |
+| Light fingertips at the edge (traces) | ≤ 6.7 mm | ≤ 8.6 mm |
+| Palms resting while typing (traces) | ≥ 10 mm | ≥ 13.0 mm |
+
+So the **length at landing** tells them apart (limit 9.5 mm), width doesn't. With that limit a second log showed 35 grazing palms, none of which triggered, and five that landed more firmly (density 0.70–0.92, 11.8–14.7 mm long), one of which did; pressed fingers land ≤ 10.2 mm long, so firmer landings count from 11 mm. Later frames don't help: a fast slide smears a finger long. In the middle of the pad it fails: the fingers of fast three-finger swipes land lightly and 10.9–15.3 mm long. macOS's own finger number doesn't help either: 7 for resting palms, but 6 for the grazing one, as for many edge touches of a finger.
+
 ## Open-source comparison (18 Dec 2026)
 
 Brink is closed source (built with Rust and Tauri according to its Product Hunt page). Two open, MIT-licensed Swift apps solve the same problem:

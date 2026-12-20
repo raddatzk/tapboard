@@ -92,7 +92,8 @@ struct ZoneReader {
         }
         for (key, value) in zones.sorted(by: { $0.key < $1.key }) {
             if let edge = Edge(rawValue: key) {
-                if let zone = edgeZone(value, at: key) { layout.edges[edge] = zone }
+                let zone = if let split = splitZone(value, on: edge) { split } else { edgeZone(value, at: key) }
+                if let zone { layout.edges[edge] = zone }
             } else if let corner = corner(named: key) {
                 if let zone = cornerZone(value, at: key) { layout.corners[corner] = zone }
             } else {
@@ -214,6 +215,23 @@ struct ZoneReader {
     private func corner(named key: String) -> Corner? {
         let name = key.hasPrefix("corner.") ? String(key.dropFirst("corner.".count)) : key
         return Corner.allCases.first { $0.rawValue.lowercased() == name.lowercased() }
+    }
+
+    /// `right: { lower: volume, upper: off }`, or `left:`/`right:` on the top and bottom edges; a half
+    /// left out is off. nil if the value names no halves; with a half that can't be read the
+    /// edge stays unset, like any other zone with a mistake.
+    private mutating func splitZone(_ value: Any, on edge: Edge) -> EdgeZone?? {
+        guard let map = value as? [String: Any], map["control"] == nil else { return nil }
+        let names = EdgeHalf.allCases.map { $0.profileName(on: edge) }
+        guard names.contains(where: { map[$0] != nil }) else { return nil }
+        for key in map.keys.sorted() where !names.contains(key) { warnings.append("\(edge.rawValue): unknown key “\(key)”") }
+        var halves: [EdgeZone] = []
+        for name in names {
+            guard let raw = map[name] else { halves.append(.off); continue }
+            guard let zone = edgeZone(raw, at: "\(edge.rawValue).\(name)") else { return .some(nil) }
+            halves.append(zone)
+        }
+        return .split(lower: halves[0], upper: halves[1])
     }
 
     private mutating func edgeZone(_ value: Any, at key: String) -> EdgeZone? {

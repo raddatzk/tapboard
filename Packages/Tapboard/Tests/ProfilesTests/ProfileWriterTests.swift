@@ -46,6 +46,27 @@ struct ProfileWriterTests {
         #expect(try roundTrip(Profile(name: "One", layout: layout)).layout == layout)
     }
 
+    @Test("Split edges read and write their halves by name")
+    func splitEdges() throws {
+        let profile = try Profile(yaml: """
+            name: Split
+            zones:
+              right: { lower: volume, upper: off }
+              bottom:
+                right: { control: swipe, forward: nextTrack, backward: previousTrack }
+              top: { left: { left: volume } }
+            """)
+        #expect(profile.layout.edges[.right] == .split(lower: .level(.volume), upper: .off))
+        #expect(profile.layout.edges[.bottom] == .split(
+            lower: .off, upper: .swipe(forward: .builtin(.nextTrack), backward: .builtin(.previousTrack), distanceMM: nil)))
+        #expect(profile.layout.edges[.top] == nil)
+        #expect(profile.warnings.count == 1, "\(profile.warnings)")
+        let copy = try roundTrip(profile)
+        #expect(copy.layout == profile.layout && copy.warnings.isEmpty, "\(profile.yaml)")
+        #expect(profile.yaml.contains("lower: volume"))
+        #expect(profile.layout.actions.count == 2)
+    }
+
     @Test("Comments are noticed, file names are safe")
     func helpers() {
         #expect(Profile.hasComments("# top\nname: A"))

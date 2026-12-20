@@ -281,6 +281,16 @@
         }
       }
     },
+    "A slide belongs to the half it starts in and may run past the middle. A half that is off is normal trackpad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Bewegung gehört zu der Hälfte, in der sie beginnt, und darf über die Mitte hinauslaufen. Eine ausgeschaltete Hälfte ist normales Trackpad."
+          }
+        }
+      }
+    },
     "A tick, then an end stop" : {
       "localizations" : {
         "de" : {
@@ -1091,16 +1101,6 @@
         }
       }
     },
-    "Contacts wider than 10 mm count as a palm. Use a fingertip, not the flat finger." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kontakte breiter als 10 mm zählen als Handballen. Nimm eine Fingerspitze, nicht den flachen Finger."
-          }
-        }
-      }
-    },
     "Continue" : {
       "localizations" : {
         "de" : {
@@ -1862,6 +1862,16 @@
         }
       }
     },
+    "Half" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hälfte"
+          }
+        }
+      }
+    },
     "Haptic feedback" : {
       "localizations" : {
         "de" : {
@@ -2312,6 +2322,16 @@
         }
       }
     },
+    "Left half" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linke Hälfte"
+          }
+        }
+      }
+    },
     "Left – right drives" : {
       "localizations" : {
         "de" : {
@@ -2478,6 +2498,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Längste Pause zwischen den beiden Tipps in einer Ecke, die auch ein einzelnes Tippen hat. Eine Ecke nur mit Doppeltippen wartet bis zu einer Sekunde."
+          }
+        }
+      }
+    },
+    "Lower half" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untere Hälfte"
           }
         }
       }
@@ -3912,6 +3942,16 @@
         }
       }
     },
+    "Right half" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechte Hälfte"
+          }
+        }
+      }
+    },
     "Roles" : {
       "localizations" : {
         "de" : {
@@ -4432,6 +4472,16 @@
         }
       }
     },
+    "Split into two halves" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In zwei Hälften teilen"
+          }
+        }
+      }
+    },
     "Spotlight" : {
       "localizations" : {
         "de" : {
@@ -4942,6 +4992,16 @@
         }
       }
     },
+    "This half does nothing; touches there are normal trackpad use." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Hälfte tut nichts; Berührungen dort sind normales Trackpad."
+          }
+        }
+      }
+    },
     "This profile leaves the edge to the standard layout." : {
       "localizations" : {
         "de" : {
@@ -5212,6 +5272,16 @@
         }
       }
     },
+    "Upper half" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obere Hälfte"
+          }
+        }
+      }
+    },
     "Use %@" : {
       "localizations" : {
         "de" : {
@@ -5408,6 +5478,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Während eine dieser Apps im Vordergrund ist, tun Ränder, Ecken und Buchstaben nichts, und das Trackpad funktioniert wie gewohnt. Ein dediziertes Trackpad funktioniert weiter."
+          }
+        }
+      }
+    },
+    "Wide contacts count as a palm, and so do large ones that barely touch. Use a fingertip, not the flat finger." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breite Berührungen zählen als Handballen, ebenso große, die kaum aufliegen. Nimm eine Fingerspitze, nicht den flachen Finger."
           }
         }
       }

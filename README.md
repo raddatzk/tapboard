@@ -48,7 +48,7 @@ brew uninstall --cask tapboard
 tapboard lives in the menu bar. Its menu pauses it for an hour (or with a shortcut you choose), shows the current layout on screen, and opens the app window.
 
 - **The standard layout** works right away: right edge volume, left edge brightness, top edge keyboard light, bottom edge previous/next track, a double tap top right for mute and bottom left for play/pause.
-- **Change it in the app window** (menu bar icon → Open tapboard…): a drawing of your trackpad where a click on an edge or corner opens its settings. The sidebar holds the standard layout and every profile.
+- **Change it in the app window** (menu bar icon → Open tapboard…): a drawing of your trackpad where a click on an edge or corner opens its settings. An edge can be split into two halves, each with its own control or none. The sidebar holds the standard layout and every profile.
 - **Presets:** browse the gallery, switch on the ones for your apps, and they apply whenever that app is in front. A profile of your own can build on a preset and change just what you want.
 - **Activity** shows what tapboard recognised and why, and suggests a fix when a gesture didn't land.
 - **Settings** has the timings and zone widths, haptics, the on-screen levels, MIDI, scripts, and accessibility options (VoiceOver announcements, wider zones, longer timings).

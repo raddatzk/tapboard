@@ -240,6 +240,26 @@ extension TapboardCore.Edge {
     }
 }
 
+extension EdgeHalf {
+    func title(on edge: TapboardCore.Edge) -> String {
+        switch (edge, self) {
+        case (.left, .lower), (.right, .lower): String(localized: "Lower half")
+        case (.left, .upper), (.right, .upper): String(localized: "Upper half")
+        case (.top, .lower), (.bottom, .lower): String(localized: "Left half")
+        case (.top, .upper), (.bottom, .upper): String(localized: "Right half")
+        }
+    }
+}
+
+extension CGRect {
+    /// The part of an edge's rectangle (y down) that a half covers.
+    func half(_ half: EdgeHalf, of edge: TapboardCore.Edge) -> CGRect {
+        let (first, second) = divided(atDistance: (edge == .left || edge == .right ? height : width) / 2,
+                                      from: edge == .left || edge == .right ? .maxYEdge : .minXEdge)
+        return half == .lower ? first : second
+    }
+}
+
 extension Corner {
     var title: String {
         switch self {
