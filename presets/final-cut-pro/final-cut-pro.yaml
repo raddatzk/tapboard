@@ -6,11 +6,12 @@ zones:
   bottom:
     control: jog
     detent: 2
-    action: { key: { backward: "left", forward: "right" } }
+    backward: { key: "left", name: "Previous frame" }
+    forward: { key: "right", name: "Next frame" }
   right:
     control: slider
     detent: 6
     action: { key: { up: "cmd+=", down: "cmd+-" } }
   corner.topRight:
-    double: { key: "space" }
+    double: { key: "space", name: Play/Pause }
 

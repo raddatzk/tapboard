@@ -9,5 +9,6 @@ zones:
     action: { key: { up: "cmd+=", down: "cmd+-" } }
   bottom:
     control: swipe
-    action: { key: { backward: "shift+n", forward: "n" } }
+    backward: { key: "shift+n", name: "Previous frame" }
+    forward: { key: "n", name: "Next frame" }
 

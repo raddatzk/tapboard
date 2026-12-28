@@ -867,7 +867,7 @@ final class EdgeEngine {
 
     func runFromScript(_ action: Action) {
         runner.run(action)
-        if case .builtin = action { refreshValues() }
+        if case .builtin = action.unnamed { refreshValues() }
     }
 
     func showFromScript(_ text: String, symbol: String?) {
@@ -899,13 +899,13 @@ final class EdgeEngine {
         case let .edge(edge): lastTrigger = trigger ?? edge.rawValue
         case let .corner(corner): lastTrigger = trigger ?? "corner.\(corner.rawValue)"
         }
-        if case .script = action {
+        if case .script = action.unnamed {
             // The script decides what to show and feel.
             runner.run(action)
             return
         }
         let feedback = runner.run(action)
-        if case .builtin = action { refreshValues() }
+        if case .builtin = action.unnamed { refreshValues() }
         switch feedback.emphasis {
         case .tick: haptic(.tick, device: device)
         case .strong: haptic(.endStop, device: device)

@@ -55,29 +55,50 @@ struct ActionEditor: View {
                         .help("Remove the action")
                 }
             }
+            nameField
             detail
         }
     }
 
+    /// A name of the person's own, for the HUD, the layout and the activity list: "Shell command"
+    /// doesn't say which one ran. System actions have names that fit.
+    @ViewBuilder
+    private var nameField: some View {
+        if let base = action?.unnamed, !base.isBuiltin {
+            field(String(localized: "Name")) {
+                TextField("Name", text: Binding { action?.name ?? "" } set: { action = action?.named($0) },
+                          prompt: Text(verbatim: base.displayName))
+                    .labelsHidden()
+                    .textFieldStyle(.roundedBorder)
+                    .help("Shown when the action runs and in the layout. Leave it empty for the standard name.")
+            }
+        }
+    }
+
+    /// Changes what the action does and keeps its name.
+    private func change(to new: Action) {
+        action = new.named(action?.name)
+    }
+
     @ViewBuilder
     private var detail: some View {
-        switch action {
-        case .builtin, nil:
+        switch action?.unnamed {
+        case .builtin, .named, nil:
             EmptyView()
         case let .key(combo):
-            field(String(localized: "Key")) { KeyField(combo: Binding { combo } set: { action = $0.map(Action.key) ?? action }) }
+            field(String(localized: "Key")) { KeyField(combo: Binding { combo } set: { if let combo = $0 { change(to: .key(combo)) } }) }
         case let .shortcut(name):
-            field(String(localized: "Shortcut")) { ShortcutField(name: Binding { name } set: { action = .shortcut($0) }) }
+            field(String(localized: "Shortcut")) { ShortcutField(name: Binding { name } set: { change(to: .shortcut($0)) }) }
         case let .url(text):
             field(String(localized: "Opens")) {
-                TextField("https://…, or an app", text: Binding { text } set: { action = .url($0) })
+                TextField("https://…, or an app", text: Binding { text } set: { change(to: .url($0)) })
                     .labelsHidden()
                     .textFieldStyle(.roundedBorder)
                 Button("App…") {
                     let panel = NSOpenPanel()
                     panel.directoryURL = URL(fileURLWithPath: "/Applications")
                     panel.allowedContentTypes = [.application]
-                    if panel.runModal() == .OK, let url = panel.url { action = .url(url.absoluteString) }
+                    if panel.runModal() == .OK, let url = panel.url { change(to: .url(url.absoluteString)) }
                 }
             }
         case .shell, .appleScript, .script:
@@ -97,15 +118,15 @@ struct ActionEditor: View {
 
     private var sourceEditor: some View {
         let source = Binding<String> {
-            switch action {
+            switch action?.unnamed {
             case let .shell(s), let .appleScript(s), let .script(s): s
             default: ""
             }
         } set: { text in
-            switch action {
-            case .shell: action = .shell(text)
-            case .appleScript: action = .appleScript(text)
-            case .script: action = .script(text)
+            switch action?.unnamed {
+            case .shell: change(to: .shell(text))
+            case .appleScript: change(to: .appleScript(text))
+            case .script: change(to: .script(text))
             default: break
             }
         }
@@ -120,7 +141,7 @@ struct ActionEditor: View {
     }
 
     private var sourceTitle: String {
-        switch action {
+        switch action?.unnamed {
         case .shell: String(localized: "Command")
         case .appleScript: String(localized: "AppleScript")
         default: String(localized: "JavaScript")
@@ -128,7 +149,7 @@ struct ActionEditor: View {
     }
 
     private var sourceHelp: String {
-        switch action {
+        switch action?.unnamed {
         case .shell: String(localized: "Runs with /bin/zsh -c, without a terminal.")
         case .appleScript: String(localized: "Runs with osascript; apps may ask for permission the first time.")
         default: String(localized: "tapboard.run, key, hud, haptic, log, level, setLevel, midi, app, profile, zone, state. A run stops after 0.5 s; log() and errors appear in Settings → MIDI & Scripts.")
@@ -219,29 +240,45 @@ struct ShortcutField: View {
             .menuStyle(.borderlessButton)
             .fixedSize()
         }
-        .task { names = await ShortcutList.names() }
+        .loadsShortcuts(into: $names)
     }
 }
 
+/// The names of the person's shortcuts. Reading them takes a moment, so a view shows the last list
+/// at once and reads again each time it appears or tapboard comes to the front: a shortcut just
+/// made in the Shortcuts app is there on the way back.
 enum ShortcutList {
-    @MainActor private static var cache: [String]?
+    @MainActor fileprivate static var last: [String] = []
 
     @MainActor
     static func names() async -> [String] {
-        if let cache { return cache }
-        let list = await Task.detached { () -> [String] in
+        let list = await Task.detached { () -> [String]? in
             let process = Process()
             process.executableURL = URL(fileURLWithPath: "/usr/bin/shortcuts")
             process.arguments = ["list"]
             let pipe = Pipe()
             process.standardOutput = pipe
             process.standardError = FileHandle.nullDevice
-            guard (try? process.run()) != nil else { return [] }
+            guard (try? process.run()) != nil else { return nil }
             let data = pipe.fileHandleForReading.readDataToEndOfFile()
             process.waitUntilExit()
+            guard process.terminationStatus == 0 else { return nil }
             return String(decoding: data, as: UTF8.self).split(separator: "\n").map(String.init).sorted()
         }.value
-        cache = list
-        return list
+        if let list { last = list }
+        return last
+    }
+}
+
+extension View {
+    /// Keeps `names` at the person's current shortcuts while the view is shown.
+    func loadsShortcuts(into names: Binding<[String]>) -> some View {
+        task {
+            names.wrappedValue = ShortcutList.last
+            names.wrappedValue = await ShortcutList.names()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { names.wrappedValue = await ShortcutList.names() }
+        }
     }
 }

@@ -341,9 +341,10 @@ struct ZoneReader {
     }
 
     mutating func action(_ value: Any, at key: String) -> Action? {
-        if let map = value as? [String: Any], map.count == 1, let (kind, raw) = map.first,
-           ["jsfile", "scriptfile"].contains(kind.lowercased()) {
-            return scriptFile(raw, at: key)
+        var map = value as? [String: Any]
+        let name = map?.removeValue(forKey: "name").map { "\($0)" }
+        if let map, map.count == 1, let (kind, raw) = map.first, ["jsfile", "scriptfile"].contains(kind.lowercased()) {
+            return scriptFile(raw, at: key)?.named(name)
         }
         if let action = Action(profileValue: value) { return action }
         warnings.append("\(key): unknown action \(Self.describe(value))")

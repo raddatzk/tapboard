@@ -58,7 +58,7 @@
       "id" : "davinci-resolve",
       "name" : "DaVinci Resolve",
       "runsCode" : false,
-      "sha256" : "df6687c50b210ca9d301352bd271682d365b7f8254630b22cc4b397101da4585",
+      "sha256" : "ce4f0dc514e3f0877f7da034c79e2fd0619d73b414a301367c674d9fa88ff364",
       "summary" : "Jog along the bottom edge, timeline zoom on the right edge."
     },
     {
@@ -84,7 +84,7 @@
       "id" : "figma",
       "name" : "Figma",
       "runsCode" : false,
-      "sha256" : "39e8528ff517ffaf34a84798054e4d2fd592c9e276a2819dc6ba291b912c394b",
+      "sha256" : "41c9417823757eab19c5bbaab193777e71b336984e2e41d82c32103b5c9b1928",
       "summary" : "Zoom on the right edge, swipe along the bottom edge through the frames."
     },
     {
@@ -97,7 +97,7 @@
       "id" : "final-cut-pro",
       "name" : "Final Cut Pro",
       "runsCode" : false,
-      "sha256" : "bc00bf1b878ec678103dc590e40e99da15ed9ade4b3980466e03bc1307a37596",
+      "sha256" : "4b36e44688ee2abed3bf8ce98c69c2ab866b3b4b894e0126630cbc7587537a6f",
       "summary" : "Jog along the bottom edge, timeline zoom on the right edge."
     },
     {
@@ -123,7 +123,7 @@
       "id" : "home-assistant",
       "name" : "Home Assistant",
       "runsCode" : true,
-      "sha256" : "a8e4d56dcd9feb4a083f88887a8c5369418ba61091d26008ebe50d3d2712b259",
+      "sha256" : "0f31dbf4bd4073a26443a5ee3e6f0a010ca4b66ac57ea629eba3c033f1f11bcc",
       "summary" : "The left edge dims a light step by step, a double tap top left toggles it."
     },
     {
@@ -137,7 +137,7 @@
       "id" : "intellij-idea",
       "name" : "IntelliJ IDEA",
       "runsCode" : false,
-      "sha256" : "c1d4afd00af9888458ca0cc4355599f489bd12ddde38a851d03a0c1158b3bd03",
+      "sha256" : "604b2192b7ae23529440db2a62aeda934d66acaa1222f0c604767ac5e358c878",
       "summary" : "Navigate back and forward along the bottom edge, run from the top-right corner."
     },
     {
@@ -179,7 +179,7 @@
       "id" : "pomodoro",
       "name" : "Pomodoro",
       "runsCode" : true,
-      "sha256" : "cda13d25343c30e4f389546846aca1a870eaa9a8eba2a979a5c2c8863884fa85",
+      "sha256" : "10188afb978b53c3de6875e81164af85f361db72bd6cb4a17c05d93844be324a",
       "summary" : "A Pomodoro timer on the top-left corner: a double tap starts 25 minutes (or shows what is left), a long press stops it."
     },
     {
@@ -192,7 +192,7 @@
       "id" : "shortcuts",
       "name" : "Shortcuts",
       "runsCode" : true,
-      "sha256" : "14e7fb447b8e09774fb432074380c2542f939848d4d124843e00f281ecff2004",
+      "sha256" : "303109b3e12570aadf1962b41d61d3f4b7c691b4913dfe6bd61867fb6be1428b",
       "summary" : "Run your Shortcuts from corners, tap rhythms and letters drawn with Fn."
     },
     {
@@ -205,7 +205,7 @@
       "id" : "xcode",
       "name" : "Xcode",
       "runsCode" : false,
-      "sha256" : "bb0d46777cf26de2595ef31ef07b93f6e24bf12cd733a6d4ab346e7e63cd72f7",
+      "sha256" : "d98fbeee1ceb11e9443203762cc834d58f2ac4da49319ace32b10ff9340c9f51",
       "summary" : "Navigate back and forward along the bottom edge, build and run from the top-right corner."
     },
     {

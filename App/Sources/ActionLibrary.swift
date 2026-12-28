@@ -199,7 +199,7 @@ struct ActionLibraryView: View {
             .listStyle(.inset)
         }
         .frame(width: 380, height: 480)
-        .task { shortcuts = await ShortcutList.names() }
+        .loadsShortcuts(into: $shortcuts)
     }
 
     @ViewBuilder
@@ -236,7 +236,7 @@ struct ActionLibraryView: View {
     }
 
     private func item(for action: Action) -> Item {
-        let detail: String? = if case let .key(combo) = action, CommonKeys.entry(for: combo) != nil { combo.description } else { nil }
+        let detail: String? = if case let .key(combo) = action.unnamed, action.name != nil || CommonKeys.entry(for: combo) != nil { combo.description } else { nil }
         return Item(name: action.displayName, detail: detail, symbol: action.symbol, action: action)
     }
 
@@ -256,7 +256,7 @@ struct ActionLibraryView: View {
          Item(name: String(localized: "Shell Command…"), symbol: "terminal", action: .shell("")),
          Item(name: String(localized: "AppleScript…"), symbol: "applescript", action: .appleScript("")),
          Item(name: String(localized: "JavaScript…"), symbol: "curlybraces", action: .script("tapboard.hud(\"Hello\")"))]
-            + ScriptTemplates.all.map { Item(name: $0.name, symbol: $0.symbol, action: $0.action) }
+            + ScriptTemplates.all.map { Item(name: $0.name, symbol: $0.symbol, action: $0.action.named($0.name)) }
     }
 
     private var appItems: [Item] {

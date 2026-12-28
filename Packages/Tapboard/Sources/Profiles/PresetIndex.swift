@@ -199,7 +199,8 @@ public struct PresetIndex: Codable, Hashable, Sendable {
 }
 
 extension Layout {
-    /// Every action in the layout: edges, corners, letters and grid buttons.
+    /// Every action in the layout: edges, corners, letters and grid buttons. Without their own
+    /// names, so a name can't hide what an action does.
     public var actions: [Action] {
         var all: [Action] = []
         for zone in edges.values.flatMap(\.parts) {
@@ -211,7 +212,7 @@ extension Layout {
         for zone in corners.values { all += [zone.tap, zone.double, zone.long].compactMap { $0 } + Array(zone.patterns.values) }
         all += Array(glyphs.values)
         all += pages.flatMap { $0.cells.flatMap { $0.compactMap { $0 } } }
-        return all
+        return all.map(\.unnamed)
     }
 
     /// Whether any action runs code: a shell command, AppleScript or JavaScript.

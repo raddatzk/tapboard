@@ -18,14 +18,17 @@ zones:
         curl -s -X POST -H "Authorization: Bearer $(cat ~/.config/tapboard/ha-token)"
         -H "Content-Type: application/json" -d '{"entity_id": "light.desk", "brightness_step_pct": 10}'
         http://homeassistant.local:8123/api/services/light/turn_on
+      name: Light brighter
     down:
       shell: >-
         curl -s -X POST -H "Authorization: Bearer $(cat ~/.config/tapboard/ha-token)"
         -H "Content-Type: application/json" -d '{"entity_id": "light.desk", "brightness_step_pct": -10}'
         http://homeassistant.local:8123/api/services/light/turn_on
+      name: Light dimmer
   corner.topLeft:
     double:
       shell: >-
         curl -s -X POST -H "Authorization: Bearer $(cat ~/.config/tapboard/ha-token)"
         -H "Content-Type: application/json" -d '{"entity_id": "light.desk"}'
         http://homeassistant.local:8123/api/services/light/toggle
+      name: Toggle light

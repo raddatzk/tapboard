@@ -14,7 +14,7 @@ zones:
     detent: 6
     action: { key: { up: "cmd+=", down: "cmd+-" } }
   corner.topRight:
-    double: { key: "space" }       # play / stop
+    double: { key: "space", name: Play/Stop }
   corner.topLeft:
     double: { key: "cmd+z" }
     long: { key: "cmd+shift+z" }
