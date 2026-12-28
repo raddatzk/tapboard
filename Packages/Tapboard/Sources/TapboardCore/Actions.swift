@@ -3,8 +3,8 @@ import Foundation
 /// What a zone does when it fires (CONCEPT.md "Concepts": Action). Pure data: `ActionRunner` in
 /// the app performs it. Written in profiles as a string for built-ins (`mute`) or as a one-key
 /// object (`{ key: "cmd+c" }`, `{ shortcut: "Name" }`, `{ shell: "…" }`, `{ applescript: "…" }`,
-/// `{ url: "…" }`, `{ js: "…" }`).
-public enum Action: Hashable, Sendable {
+/// `{ url: "…" }`, `{ js: "…" }`), which may also carry a `name:`.
+public indirect enum Action: Hashable, Sendable {
     case builtin(Builtin)
     case key(KeyCombo)
     /// A shortcut of the Shortcuts app, by name.
@@ -15,10 +15,35 @@ public enum Action: Hashable, Sendable {
     case url(String)
     /// JavaScript, run by the script engine (CONCEPT.md "Scripted actions").
     case script(String)
+    /// An action with a name of the person's own. Made with `named(_:)`, which never nests names;
+    /// whoever asks what an action does (rather than what it is called) looks at `unnamed`.
+    case named(String, Action)
 
     public enum Builtin: String, CaseIterable, Hashable, Sendable {
         case mute, playPause, nextTrack, previousTrack
         case volumeUp, volumeDown, brightnessUp, brightnessDown, keyboardLightUp, keyboardLightDown
+    }
+
+    /// The name the person gave it, if any.
+    public var name: String? {
+        if case let .named(name, _) = self { name } else { nil }
+    }
+
+    /// The action itself, without its own name.
+    public var unnamed: Action {
+        if case let .named(_, action) = self { action.unnamed } else { self }
+    }
+
+    public var isBuiltin: Bool {
+        if case .builtin = self { true } else { false }
+    }
+
+    /// The same action under this name; nil or a blank name takes the name away. Built-ins keep
+    /// their own: their HUD says what happened ("Muted", "Sound on").
+    public func named(_ name: String?) -> Action {
+        let action = unnamed
+        guard let name, name.contains(where: { !$0.isWhitespace }) else { return action }
+        return action.isBuiltin ? action : .named(name, action)
     }
 
     /// A short name for the HUD.
@@ -31,6 +56,7 @@ public enum Action: Hashable, Sendable {
         case .appleScript: String(localized: "AppleScript")
         case .url(let url): url
         case .script: String(localized: "Script")
+        case let .named(name, _): name
         }
     }
 
@@ -42,7 +68,13 @@ public enum Action: Hashable, Sendable {
             self = .builtin(builtin)
             return
         }
-        guard let object = value as? [String: Any], object.count == 1, let (kind, argument) = object.first,
+        guard var object = value as? [String: Any] else { return nil }
+        if let name = object.removeValue(forKey: "name") {
+            guard let action = Action(profileValue: object) else { return nil }
+            self = action.named("\(name)")
+            return
+        }
+        guard object.count == 1, let (kind, argument) = object.first,
               let text = argument as? String else { return nil }
         switch kind.lowercased() {
         case "key", "keys": guard let combo = KeyCombo(text) else { return nil }; self = .key(combo)

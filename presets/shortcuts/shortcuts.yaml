@@ -14,6 +14,6 @@ zones:
       "..-": { shortcut: "Start Meeting" }
       "--": { shortcut: "Log Water" }
 glyphs:
-  M: { shell: "open -a Mail" }
-  T: { shell: "open -a Terminal" }
+  M: { shell: "open -a Mail", name: Mail }
+  T: { shell: "open -a Terminal", name: Terminal }
   "N": { shortcut: "New Note" }   # quote N and Y: YAML reads them as no and yes

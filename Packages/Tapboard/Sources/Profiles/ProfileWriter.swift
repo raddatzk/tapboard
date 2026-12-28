@@ -101,6 +101,9 @@ struct ZoneWriter {
                 return one("jsFile", file)
             }
             return one("js", source)
+        case let .named(name, action):
+            guard case let .mapping(kind) = self.action(action) else { return self.action(action) }
+            return Node(kind.map { ($0.key, $0.value) } + [(.text("name"), .text(name))])
         }
     }
 

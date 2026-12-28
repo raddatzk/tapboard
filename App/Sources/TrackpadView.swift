@@ -629,10 +629,11 @@ extension Action {
         case .shell: "terminal"
         case .appleScript: "applescript"
         case .script: "curlybraces"
+        case let .named(_, action): action.symbol
         }
     }
 
-    /// A readable name: "Undo" for ⌘Z, the app's name for an app, otherwise the title.
+    /// A readable name: its own if it has one, "Undo" for ⌘Z, the app's name for an app, otherwise the title.
     var displayName: String {
         switch self {
         case let .key(combo): CommonKeys.entry(for: combo)?.name ?? combo.description

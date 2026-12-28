@@ -78,8 +78,9 @@ enum RenderSelfTest {
         var sample = Profile(name: "Sample", match: ["com.apple.Safari"])
         sample.layout.edges[.bottom] = .stepper(forward: .key(KeyCombo("cmd+]")!), backward: .key(KeyCombo("cmd+[")!), detentMM: 6)
         sample.layout.edges[.right] = .split(lower: .level(.volume), upper: .off)
-        sample.layout.corners[.topLeft] = CornerZone(tap: .shortcut("Focus"), double: .key(KeyCombo("cmd+t")!), patterns: ["..-": .url("https://example.com")])
-        sample.layout.glyphs = ["M": .url("message://"), "T": .shell("open -a Terminal")]
+        sample.layout.corners[.topLeft] = CornerZone(tap: .shortcut("Focus"), double: .key(KeyCombo("cmd+t")!),
+                                                          long: Action.shell("open -a Terminal").named("New Terminal"), patterns: ["..-": .url("https://example.com")])
+        sample.layout.glyphs = ["M": .url("message://"), "T": Action.shell("open -a Terminal").named("New Terminal")]
         sample.layout.pages = [mixer, .numpad]
         let undo = EdgeZone.stepper(forward: .key(KeyCombo("cmd+shift+z")!), backward: .key(KeyCombo("cmd+z")!), detentMM: 6)
         let tracks = EdgeZone.swipe(forward: .builtin(.nextTrack), backward: .builtin(.previousTrack), distanceMM: nil)

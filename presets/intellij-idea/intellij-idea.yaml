@@ -6,8 +6,9 @@ match:
 zones:
   bottom:
     control: swipe
-    action: { key: { backward: "cmd+opt+left", forward: "cmd+opt+right" } }
+    backward: { key: "cmd+opt+left", name: "Back" }
+    forward: { key: "cmd+opt+right", name: "Forward" }
   corner.topRight:
-    double: { key: "ctrl+r" }      # run
-    long: { key: "ctrl+d" }        # debug
+    double: { key: "ctrl+r", name: Run }
+    long: { key: "ctrl+d", name: Debug }
 

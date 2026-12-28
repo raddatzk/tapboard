@@ -224,6 +224,13 @@ zones:
     right: { control: swipe, forward: nextTrack, backward: previousTrack }
 ```
 
+An action object may carry a `name` of its own (28 Dec 2026, field report: a toggle's HUD only said "Shell command"). The HUD, the layout and the activity list show it instead of the kind; without one everything stays as before. Built-ins have no name field: their HUD says what happened ("Muted"). JavaScript still decides itself what the HUD shows. The app shows every command of a preset whatever its name says. The presets use it for commands, scripts and keys nothing else names; keys in an app's shortcut list or among the common keys stay unnamed, since those names are translated and a preset's are not. Versions before this skip a named action with a warning:
+
+```yaml
+glyphs:
+  P: { shell: "~/bin/toggle-pep", name: "Toggle PEP" }
+```
+
 The keys as built (19 Dec 2026): `name`, `match` (bundle identifiers), `extends` (`default` = the standard layout, or another profile's name), `zones` and `grid`. An edge zone is a level (`volume`, `brightness`, `keyboardLight`, or `control: slider` with `action: volume`), a `jog` or `slider` with `forward`/`backward` (or `up`/`down`) actions and a `detent` in mm, a `swipe` (optionally `distance`), `midi` with `cc` and `channel`, or `off`. A corner (`corner.topRight`, …) has `tap`, `double`, `long` and `hold` (a key held while the finger rests). An action is a built-in name (`mute`, `playPause`, `nextTrack`, `previousTrack`, `volumeUp`, …) or a one-key object: `key`, `shortcut`, `shell`, `applescript`, `url`, `js`. `grid` is `numpad` or `{ columns, cells: [[action, …], …] }`. *Added 19 Dec 2026:* `match: ["*"]` makes a global profile (all apps, below an app's own profile; quote the `*`); `grid: { pages: [...] }` with `controls: [{ fader: volume | { cc, channel }, at: [column, row], size: [columns, rows] }, { xy: { x: …, y: … }, … }]`; edge controls `clipboard` and `windows`; corner `patterns: { "..-": action }`; top-level `glyphs: { M: action }` (quote `"N"` and `"Y"`); actions `{ jsFile: "name.js" }` (a script next to the profile, read when the profile loads). Mistakes become warnings that disable the one zone or action, shown in the app window's profile header. Note that YAML reads a bare `off`, `no` or `n` as false: quote keys like `"n"`.
 
 ## Architecture & tech stack

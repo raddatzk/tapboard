@@ -4352,6 +4352,16 @@
         }
       }
     },
+    "Shown when the action runs and in the layout. Leave it empty for the standard name." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erscheint beim Ausführen und im Layout. Leer lassen für den Standardnamen."
+          }
+        }
+      }
+    },
     "Slide along an edge to change a setting and feel every step; tap a corner to run an action. Everything else works as before: a touch only counts if it starts right at the edge." : {
       "localizations" : {
         "de" : {

@@ -24,6 +24,10 @@ presets/
 - `match:` lists the apps' bundle identifiers (find one with `osascript -e 'id of app "Name"'`), or
   `["*"]` for an extra that applies in every app.
 - The profile format is described in [docs/CONCEPT.md](../docs/CONCEPT.md) ("Profile format").
+- Give shell commands, scripts and keys that don't explain themselves a `name:`
+  (`{ shell: "…", name: "Toggle light" }`): the app shows it when the action runs. Keys listed in
+  `_app-shortcuts/` or common to every app (copy, undo) don't need one; the app knows their names,
+  in the Mac's language too.
 - A preset must read without warnings. Keep it to what most people of that app would want;
   personal setups belong in your own profiles folder.
 

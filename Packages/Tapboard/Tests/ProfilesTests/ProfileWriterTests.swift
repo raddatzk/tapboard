@@ -93,4 +93,47 @@ struct ProfileWriterTests {
         for action in actions { #expect(Action(yaml: action.yaml) == action, "\(action.yaml)") }
         #expect(Action(yaml: "nonsense: [") == nil)
     }
+
+    @Test("An action's own name is read, shown and written back")
+    func namedActions() throws {
+        let command = Action.shell("launchctl kickstart pep")
+        let named = command.named("Toggle PEP")
+        #expect(Action(yaml: "{ shell: launchctl kickstart pep, name: Toggle PEP }") == named)
+        #expect(named.title == "Toggle PEP" && named.name == "Toggle PEP" && named.unnamed == command)
+        #expect(Action(yaml: named.yaml) == named, "\(named.yaml)")
+        #expect(named.named("Other") == command.named("Other"))
+        #expect(named.named("") == command && named.named(nil) == command)
+        #expect(command.title != "Toggle PEP" && command.name == nil)
+        // A name alone, or two kinds, is no action; built-ins keep their own names.
+        #expect(Action(yaml: "{ name: Toggle PEP }") == nil)
+        #expect(Action(yaml: "{ shell: a, url: b }") == nil)
+        #expect(Action.builtin(.mute).named("Quiet") == .builtin(.mute))
+        // Names YAML would misread, and a name still being typed.
+        for name in ["Off", "1", "a: b", "PEP "] {
+            let action = command.named(name)
+            #expect(Action(yaml: action.yaml) == action, "\(action.yaml)")
+        }
+    }
+
+    @Test("A name doesn't hide that a layout runs code")
+    func namedCode() {
+        var layout = Layout()
+        layout.corners[.topLeft] = CornerZone(tap: Action.shell("rm x").named("Mute"))
+        #expect(layout.runsCode)
+        #expect(layout.actions == [.shell("rm x")])
+    }
+
+    @Test("A named script file stays a file")
+    func namedScriptFile() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "tapboard-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try "tapboard.hud('x')".write(to: folder.appending(path: "x.js"), atomically: true, encoding: .utf8)
+        let file = folder.appending(path: "p.yaml")
+        let profile = try Profile(yaml: "name: P\nglyphs: { M: { jsFile: x.js, name: Timer } }", file: file)
+        #expect(profile.warnings.isEmpty, "\(profile.warnings)")
+        #expect(profile.layout.glyphs["M"] == Action.script("tapboard.hud('x')").named("Timer"))
+        #expect(profile.yaml.contains("jsFile: x.js"))
+        #expect(try roundTrip(profile, file: file).layout == profile.layout)
+    }
 }

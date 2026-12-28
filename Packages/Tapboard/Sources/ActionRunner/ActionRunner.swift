@@ -57,6 +57,10 @@ public final class ActionRunner {
         case let .script(source):
             scriptHandler?(source)
             return Feedback(name: String(localized: "Script"), symbol: "curlybraces", emphasis: .strong)
+        case let .named(name, action):
+            var feedback = run(action)
+            feedback.name = name
+            return feedback
         }
     }
 
