@@ -199,7 +199,7 @@ struct ActionLibraryView: View {
             .listStyle(.inset)
         }
         .frame(width: 380, height: 480)
-        .task { shortcuts = await ShortcutList.names() }
+        .loadsShortcuts(into: $shortcuts)
     }
 
     @ViewBuilder

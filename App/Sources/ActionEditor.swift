@@ -240,29 +240,45 @@ struct ShortcutField: View {
             .menuStyle(.borderlessButton)
             .fixedSize()
         }
-        .task { names = await ShortcutList.names() }
+        .loadsShortcuts(into: $names)
     }
 }
 
+/// The names of the person's shortcuts. Reading them takes a moment, so a view shows the last list
+/// at once and reads again each time it appears or tapboard comes to the front: a shortcut just
+/// made in the Shortcuts app is there on the way back.
 enum ShortcutList {
-    @MainActor private static var cache: [String]?
+    @MainActor fileprivate static var last: [String] = []
 
     @MainActor
     static func names() async -> [String] {
-        if let cache { return cache }
-        let list = await Task.detached { () -> [String] in
+        let list = await Task.detached { () -> [String]? in
             let process = Process()
             process.executableURL = URL(fileURLWithPath: "/usr/bin/shortcuts")
             process.arguments = ["list"]
             let pipe = Pipe()
             process.standardOutput = pipe
             process.standardError = FileHandle.nullDevice
-            guard (try? process.run()) != nil else { return [] }
+            guard (try? process.run()) != nil else { return nil }
             let data = pipe.fileHandleForReading.readDataToEndOfFile()
             process.waitUntilExit()
+            guard process.terminationStatus == 0 else { return nil }
             return String(decoding: data, as: UTF8.self).split(separator: "\n").map(String.init).sorted()
         }.value
-        cache = list
-        return list
+        if let list { last = list }
+        return last
+    }
+}
+
+extension View {
+    /// Keeps `names` at the person's current shortcuts while the view is shown.
+    func loadsShortcuts(into names: Binding<[String]>) -> some View {
+        task {
+            names.wrappedValue = ShortcutList.last
+            names.wrappedValue = await ShortcutList.names()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { names.wrappedValue = await ShortcutList.names() }
+        }
     }
 }
